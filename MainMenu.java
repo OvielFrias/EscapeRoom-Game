@@ -1,0 +1,67 @@
+import java.io.FileInputStream;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+
+public class MainMenu {
+
+    private final AnchorPane root;
+
+    public MainMenu(Stage stage) {
+        root = new AnchorPane();
+        Image image = null;
+        // Gets Image.
+        try {
+            FileInputStream input = new FileInputStream(
+                "resources/MenuRoom.jpeg"
+            );
+            image = new Image(input);
+        } catch (Exception e) {}
+        // Applies Image.
+        BackgroundImage backgroundImage = new BackgroundImage(
+            image,
+            BackgroundRepeat.NO_REPEAT, // repeat X
+            BackgroundRepeat.NO_REPEAT, // repeat Y
+            BackgroundPosition.CENTER, // position
+            new BackgroundSize(
+                100, // width  = 100%
+                100, // height = 100%
+                true, // width is percentage
+                true, // height is percentage
+                true, // contain image within bounds
+                true // cover all of Region content area
+            )
+        );
+        // Creates buttons and effects.
+        Button enter = new Button("enter");
+        enter.setOnAction(value -> {
+            enter.setOnAction(null);
+            FirstLevel level = new FirstLevel(stage);
+            stage.getScene().setRoot(level.getFirstLevel());
+        });
+        Button test = new Button("idk");
+        Button exit = new Button("exit");
+        exit.setOnAction(value -> {
+            stage.close();
+        });
+
+        VBox vbox = new VBox(enter, test, exit);
+        root.setBackground(new Background(backgroundImage));
+        root.getChildren().add(vbox);
+    }
+
+    public AnchorPane getMainMenu() {
+        return root;
+    }
+}

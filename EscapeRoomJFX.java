@@ -1,15 +1,6 @@
-import java.io.FileInputStream;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.Pane;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class EscapeRoomJFX extends Application {
@@ -20,46 +11,24 @@ public class EscapeRoomJFX extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        // Creates the Stage and sets properties.
         primaryStage.setTitle("Escape the Room");
-
+        primaryStage.setWidth(720);
+        primaryStage.setHeight(480);
+        primaryStage.centerOnScreen();
+        // primaryStage.setFullScreen(true);
+        // Objects to load the scene.
         AnchorPane root = new AnchorPane();
-        Image image = null;
-
-        try {
-            FileInputStream input = new FileInputStream(
-                "resources/MenuRoom.jpeg"
-            );
-            image = new Image(input);
-        } catch (Exception e) {}
-
-        BackgroundImage backgroundImage = new BackgroundImage(
-            image,
-            BackgroundRepeat.NO_REPEAT, // repeat X
-            BackgroundRepeat.NO_REPEAT, // repeat Y
-            BackgroundPosition.CENTER, // position
-            new BackgroundSize(
-                100, // width  = 100%
-                100, // height = 100%
-                true, // width is percentage
-                true, // height is percentage
-                true, // contain image within bounds
-                true // cover all of Region content area
-            )
-        );
-
-        Rectangle r = new Rectangle();
-        r.setWidth(200);
-        r.setHeight(r.getWidth() * 1.75);
-        r.setArcWidth(20);
-        r.setArcHeight(20);
-
-        root.setLeftAnchor(r, 10.0);
-        root.setBackground(new Background(backgroundImage));
-        root.getChildren().add(r);
-
         Scene scene = new Scene(root);
+        // Sets the scenes from the MainMenu class file to
         primaryStage.setScene(scene);
-        primaryStage.setFullScreen(true);
+        MainMenu mainMenu = new MainMenu(primaryStage);
+        primaryStage.getScene().setRoot(mainMenu.getMainMenu());
         primaryStage.show();
     }
 }
+// Initializes the scene in a class
+//test.setOnAction(value -> {
+//    MainMenu mainMenu = new MainMenu(primaryStage);
+//    primaryStage.getScene().setRoot(mainMenu.getMainMenu());
+//});

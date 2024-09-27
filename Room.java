@@ -34,5 +34,13 @@ public class Room {
         current = current.getPrev();
     }
 
+    public void setRoomWallImages(String wallImage1, String wallImage2, String wallImage3, String wallImage4)
+    {
+        wall1.setImagePath(wallImage1);
+        wall2.setImagePath(wallImage2);
+        wall3.setImagePath(wallImage3);
+        wall4.setImagePath(wallImage4);
+    }
+
 
 } // end of class

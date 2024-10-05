@@ -64,4 +64,8 @@ public class MainMenu extends Application{
     public AnchorPane getMainMenu() {
         return root;
     }
+
+    public static void main(String[] args) {
+        launch();
+    }
 }

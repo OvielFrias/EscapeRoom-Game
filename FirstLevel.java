@@ -1,7 +1,7 @@
 import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class FirstLevel {
@@ -37,8 +37,8 @@ public class FirstLevel {
             quitButton.setVisible(true); // Show the quit button
         });
 
-        VBox vbox = new VBox(winButton, continueToLevel2Button, quitButton);
-        root.getChildren().add(vbox);
+        Pane pane = new Pane(winButton, continueToLevel2Button, quitButton);
+        root.getChildren().add(pane);
     }
 
     public AnchorPane getFirstLevel() {

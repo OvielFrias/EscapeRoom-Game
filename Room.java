@@ -1,3 +1,4 @@
+import 
 public class Room {
     // a room has 4 walls
     private Wall wall1;
@@ -9,7 +10,7 @@ public class Room {
     private Wall current;
 
     // constructor
-    public Room()
+    public Room(int roomNumber)
     {
         // set the current starting wall to wall1
         this.current = this.wall1;
@@ -21,6 +22,11 @@ public class Room {
         wall3.setNext(wall4);
         wall4.setPrev(wall3);
         wall4.setNext(wall1);
+
+        this.setRoomWallImages("Rooms\\"+roomNumber+"\\wall1.jpg", 
+                            "Rooms\\"+roomNumber+"\\wall2.jpg",
+                            "Rooms\\"+roomNumber+"\\wall3.jpg",
+                            "Rooms\\"+roomNumber+"\\wall4.jpg");
     } // end constructor
 
     public void moveRight()

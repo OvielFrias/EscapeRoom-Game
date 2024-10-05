@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
-public class MainMenu {
+public class MainMenu extends Application{
 
     private final AnchorPane root;
 

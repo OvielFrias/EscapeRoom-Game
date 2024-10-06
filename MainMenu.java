@@ -1,4 +1,5 @@
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -13,12 +14,19 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 
-public class MainMenu {
+public class MainMenu extends Application{
 
     private final AnchorPane root;
 
-    public MainMenu(Stage stage) {
+
+
+    public MainMenu(Stage stage) throws FileNotFoundException{
+
+
+
         root = new AnchorPane();
         Image image = null;
         // Gets Image.
@@ -47,8 +55,15 @@ public class MainMenu {
         Button enter = new Button("enter");
         enter.setOnAction(value -> {
             enter.setOnAction(null);
-            FirstLevel level = new FirstLevel(stage);
-            stage.getScene().setRoot(level.getFirstLevel());
+            try{
+                Level level = new Level(stage,1);
+                stage.getScene().setRoot(level.getLevel());
+            }
+            catch(FileNotFoundException e)
+            {
+                System.out.println("FILE NOT FOUND");
+            }
+            
         });
         Button test = new Button("idk");
         Button exit = new Button("exit");
@@ -63,5 +78,19 @@ public class MainMenu {
 
     public AnchorPane getMainMenu() {
         return root;
+    }
+
+    public static void main(String[] args) {
+        launch();
+    }
+
+    @Override
+    public void start(Stage stage) {
+        String javaVersion = System.getProperty("java.version");
+        String javafxVersion = System.getProperty("javafx.version");
+        Label l = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
+        Scene scene = new Scene(new StackPane(l), 640, 480);
+        stage.setScene(scene);
+        stage.show();
     }
 }

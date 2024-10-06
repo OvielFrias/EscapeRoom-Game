@@ -1,3 +1,8 @@
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 public class Wall {
     private String imagePath;
     private String wallName;
@@ -5,6 +10,9 @@ public class Wall {
     private int width;
     private Wall next;
     private Wall prev;
+    private FileInputStream inputStream;
+    private Image image;
+    private ImageView imageView;
 
 
     public Wall()
@@ -12,11 +20,33 @@ public class Wall {
         this.imagePath = "Placeholder";
         this.wallName = "";
         this.height = 480;
-        this.width = 640;
+        this.width = 720;
+
+
+
+    } // end constructor
+
+    public ImageView createImageView() throws FileNotFoundException
+    {
+        try{
+            FileInputStream imageInputStream = new FileInputStream(this.imagePath);
+            Image image = new Image(imageInputStream);
+            ImageView imageView = new ImageView(image);
+            return imageView;
+        }catch(FileNotFoundException e){
+            System.out.println("FILE NOT FOUND at WALL");
+            return null;
+        }
+        
     }
 
 
     // Getters
+    public ImageView getImageview()
+    {
+        return this.imageView;
+    }
+
     public String getImagePath()
     {
         return this.imagePath;
@@ -53,6 +83,7 @@ public class Wall {
     {
         this.imagePath = newPath;
     }
+
     public void setHeight(int newHeight)
     {
         this.height = newHeight;

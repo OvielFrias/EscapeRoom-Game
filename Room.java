@@ -1,3 +1,4 @@
+
 public class Room {
     // a room has 4 walls
     private Wall wall1;
@@ -9,25 +10,47 @@ public class Room {
     private Wall current;
 
     // constructor
-    public Room()
+    public Room(int roomNumber)
     {
+        this.current = new Wall();
+        this.wall1 = new Wall();
+        this.wall2 = new Wall();
+        this.wall3 = new Wall();
+        this.wall4 = new Wall();
         // set the current starting wall to wall1
         this.current = this.wall1;
         // connect the walls as doubly-linked cyclic list
-        wall1.setNext(wall2);
-        wall2.setPrev(wall1);
+        this.wall1.setPrev(this.wall4);
+        this.wall1.setNext(this.wall2);
+        this.wall2.setPrev(this.wall1);
         wall2.setNext(wall3);
         wall3.setPrev(wall2);
         wall3.setNext(wall4);
         wall4.setPrev(wall3);
         wall4.setNext(wall1);
+
+        this.setRoomWallImages("resources/Rooms/"+roomNumber+"/wall1.jpg", 
+                            "resources/Rooms/"+roomNumber+"/wall2.jpg",
+                            "resources/Rooms/"+roomNumber+"/wall3.jpg",
+                            "resources/Rooms/"+roomNumber+"/wall4.jpg");
+
+        
     } // end constructor
+
+    public Wall getCurrent()
+    {
+        return this.current;
+    }
 
     public void moveRight()
     {
         current = current.getNext();
     }
 
+    public String getCurrentImagePath()
+    {
+        return this.current.getImagePath();
+    }
 
     public void moveLeft()
     {

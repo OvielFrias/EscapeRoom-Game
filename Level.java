@@ -103,8 +103,7 @@ public class Level {
             quitButton.setVisible(true); // Show the quit button
         });
         
-        //Pane pane = new Pane(winButton, continueToLevel2Button, quitButton);
-      
+        // first pane on loading a Room
         ImageView imageView = room.getCurrent().createImageView();
         Pane pane = new Pane(imageView,moveRightButton,moveLeftButton, quitButton, nextLevelButton);
         root.getChildren().add(pane);

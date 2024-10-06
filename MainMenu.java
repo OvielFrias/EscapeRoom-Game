@@ -1,4 +1,5 @@
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -22,7 +23,7 @@ public class MainMenu extends Application{
 
 
 
-    public MainMenu(Stage stage) {
+    public MainMenu(Stage stage) throws FileNotFoundException{
 
 
 
@@ -54,8 +55,15 @@ public class MainMenu extends Application{
         Button enter = new Button("enter");
         enter.setOnAction(value -> {
             enter.setOnAction(null);
-            FirstLevel level = new FirstLevel(stage);
-            stage.getScene().setRoot(level.getFirstLevel());
+            try{
+                Level level = new Level(stage,1);
+                stage.getScene().setRoot(level.getLevel());
+            }
+            catch(FileNotFoundException e)
+            {
+                System.out.println("FILE NOT FOUND");
+            }
+            
         });
         Button test = new Button("idk");
         Button exit = new Button("exit");

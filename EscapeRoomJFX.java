@@ -2,6 +2,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import java.io.FileNotFoundException;
 
 public class EscapeRoomJFX extends Application {
 
@@ -10,7 +11,7 @@ public class EscapeRoomJFX extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryStage) throws FileNotFoundException{
         // Creates the Stage and sets properties.
         primaryStage.setTitle("Escape the Room");
         primaryStage.setWidth(720);

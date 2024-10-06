@@ -7,7 +7,7 @@ public class SecondLevel {
 
     private final AnchorPane root;
 
-    public SecondLevel(Stage stage) {
+    public SecondLevel(Stage stage, int level) {
         root = new AnchorPane();
 
         Button button = new Button("Second Level");
@@ -15,7 +15,7 @@ public class SecondLevel {
         Button buttonBack = new Button("Back to First Level");
         buttonBack.setOnAction(value -> {
             buttonBack.setOnAction(null);
-            FirstLevel firstLevel = new FirstLevel(stage);
+            Level firstLevel = new Level(stage,2);
             stage.getScene().setRoot(firstLevel.getFirstLevel());
         });
 

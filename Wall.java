@@ -2,8 +2,11 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+<<<<<<< HEAD
 import javafx.scene.control.Button;
 
+=======
+>>>>>>> main
 
 public class Wall {
     private String imagePath;
@@ -15,8 +18,12 @@ public class Wall {
     private FileInputStream inputStream;
     private Image image;
     private ImageView imageView;
+<<<<<<< HEAD
     private Button keyButton;  
     private boolean hasKey;
+=======
+
+>>>>>>> main
 
     public Wall()
     {

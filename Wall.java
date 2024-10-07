@@ -1,3 +1,10 @@
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.control.Button;
+
+
 public class Wall {
     private String imagePath;
     private String wallName;
@@ -5,18 +12,66 @@ public class Wall {
     private int width;
     private Wall next;
     private Wall prev;
-
+    private FileInputStream inputStream;
+    private Image image;
+    private ImageView imageView;
+    private Button keyButton;  
+    private boolean hasKey;
 
     public Wall()
     {
         this.imagePath = "Placeholder";
         this.wallName = "";
         this.height = 480;
-        this.width = 640;
+        this.width = 720;
+
+
+
+    } // end constructor
+
+    public ImageView createImageView() throws FileNotFoundException
+    {
+        try{
+            FileInputStream imageInputStream = new FileInputStream(this.imagePath);
+            Image image = new Image(imageInputStream);
+            ImageView imageView = new ImageView(image);
+            return imageView;
+        }catch(FileNotFoundException e){
+            System.out.println("FILE NOT FOUND at WALL");
+            return null;
+        }
+        
     }
 
+    // Only visible if this wall has a key
+    public Wall(boolean hasKey) {
+        this.hasKey = hasKey;
+        this.keyButton = new Button("Pick up key");
+        this.keyButton.setVisible(hasKey);  
+    }
+
+    // gets key
+    public Button getKeyButton() {
+        return keyButton;
+    }
+
+    // if has key
+    public boolean hasKey() {
+        return hasKey;
+    }
+
+    // makes key visible
+    public void setKey(boolean hasKey) {
+        this.hasKey = hasKey;
+        keyButton.setVisible(hasKey);
+    }
 
     // Getters
+    public ImageView getImageview()
+    {
+        return this.imageView;
+    }
+
     public String getImagePath()
     {
         return this.imagePath;
@@ -53,6 +108,7 @@ public class Wall {
     {
         this.imagePath = newPath;
     }
+
     public void setHeight(int newHeight)
     {
         this.height = newHeight;

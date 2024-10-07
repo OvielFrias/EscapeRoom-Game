@@ -1,36 +1,32 @@
-
-
 public class KeyProvider {
-
 
     public String getKey(String task) {
         String keyColor = null;
 
+        // Determine the key color based on the task
         switch (task) {
             case "Task1":
-                keyColor = "Blue";  
-                System.out.println("You completed Task1 and got a Blue key!");
+                keyColor = "Blue";
                 break;
             case "Task2":
-                keyColor = "Red";  
-                System.out.println("You completed Task2 and got a Red key!");
+                keyColor = "Red";
                 break;
             case "Task3":
-                keyColor = "Amber";  
-                System.out.println("You completed Task3 and got an Amber key!");
+                keyColor = "Amber";
                 break;
             case "Task4":
-                keyColor = "Violet";  
-                System.out.println("You completed Task4 and got a Violet key!");
+                keyColor = "Violet";
                 break;
             case "Task5":
-                keyColor = "Emerald";  
-                System.out.println("You completed Task5 and got an Emerald key!");
+                keyColor = "Emerald";
                 break;
             default:
                 System.out.println("Task not recognized.");
+                return null; 
         }
 
+        // Return the key color without printing anything
         return keyColor;
     }
-}
+} // end of class
+

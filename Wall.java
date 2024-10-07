@@ -2,6 +2,11 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+<<<<<<< HEAD
+import javafx.scene.control.Button;
+
+=======
+>>>>>>> main
 
 public class Wall {
     private String imagePath;
@@ -13,7 +18,12 @@ public class Wall {
     private FileInputStream inputStream;
     private Image image;
     private ImageView imageView;
+<<<<<<< HEAD
+    private Button keyButton;  
+    private boolean hasKey;
+=======
 
+>>>>>>> main
 
     public Wall()
     {
@@ -40,6 +50,28 @@ public class Wall {
         
     }
 
+    // Only visible if this wall has a key
+    public Wall(boolean hasKey) {
+        this.hasKey = hasKey;
+        this.keyButton = new Button("Pick up key");
+        this.keyButton.setVisible(hasKey);  
+    }
+
+    // gets key
+    public Button getKeyButton() {
+        return keyButton;
+    }
+
+    // if has key
+    public boolean hasKey() {
+        return hasKey;
+    }
+
+    // makes key visible
+    public void setKey(boolean hasKey) {
+        this.hasKey = hasKey;
+        keyButton.setVisible(hasKey);
+    }
 
     // Getters
     public ImageView getImageview()

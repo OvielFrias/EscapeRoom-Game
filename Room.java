@@ -12,7 +12,6 @@ public class Room {
     // Used to keep track of the current wall
     private Wall current;
 
-<<<<<<< HEAD
     // Constructor (roomNumber and taskName are now passed)
     public Room(int roomNumber, String taskName) {
         // Initialize the inventory with a capacity of 10
@@ -22,10 +21,10 @@ public class Room {
         keyProvider = new KeyProvider();
 
         // Initialize walls with wall1 having the key
-        this.wall1 = new Wall(true); 
-        this.wall2 = new Wall(false);
-        this.wall3 = new Wall(false);
-        this.wall4 = new Wall(false);
+        this.wall1 = new Wall(true, true); 
+        this.wall2 = new Wall(false, false);
+        this.wall3 = new Wall(false, false);
+        this.wall4 = new Wall(false, false);
 
         // Set the current starting wall to wall1
         this.current = this.wall1;
@@ -50,6 +49,7 @@ public class Room {
 
         // Set up key interaction for the wall based on the taskName
         setupKeyInteraction(wall1, taskName); 
+        setupDoorInteraction(wall1);
     }
 
     // Getter for the current wall
@@ -64,53 +64,6 @@ public class Room {
 
     // Move to the left wall (previous)
     public void moveLeft() {
-=======
-    // constructor
-    public Room(int roomNumber)
-    {
-        this.current = new Wall();
-        this.wall1 = new Wall();
-        this.wall2 = new Wall();
-        this.wall3 = new Wall();
-        this.wall4 = new Wall();
-        // set the current starting wall to wall1
-        this.current = this.wall1;
-        // connect the walls as doubly-linked cyclic list
-        this.wall1.setPrev(this.wall4);
-        this.wall1.setNext(this.wall2);
-        this.wall2.setPrev(this.wall1);
-        wall2.setNext(wall3);
-        wall3.setPrev(wall2);
-        wall3.setNext(wall4);
-        wall4.setPrev(wall3);
-        wall4.setNext(wall1);
-
-        this.setRoomWallImages("resources/Rooms/"+roomNumber+"/wall1.jpg", 
-                            "resources/Rooms/"+roomNumber+"/wall2.jpg",
-                            "resources/Rooms/"+roomNumber+"/wall3.jpg",
-                            "resources/Rooms/"+roomNumber+"/wall4.jpg");
-
-        
-    } // end constructor
-
-    public Wall getCurrent()
-    {
-        return this.current;
-    }
-
-    public void moveRight()
-    {
-        current = current.getNext();
-    }
-
-    public String getCurrentImagePath()
-    {
-        return this.current.getImagePath();
-    }
-
-    public void moveLeft()
-    {
->>>>>>> main
         current = current.getPrev();
     }
 
@@ -160,6 +113,20 @@ public class Room {
             }
         });
     }    
+
+    private void setupDoorInteraction(Wall wall) {
+        wall.getDoorButton().setOnAction(e -> {
+            if (wall.hasDoor()) {
+    
+                // Hide the key button after the key is taken
+                 //wall.getDoorButton().setVisible(true);
+
+    
+                // Move the task completion message here
+                System.out.println("You Opened the door");
+            }
+        });
+    }
     
 } // end of class
 

@@ -2,11 +2,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-<<<<<<< HEAD
 import javafx.scene.control.Button;
 
-=======
->>>>>>> main
 
 public class Wall {
     private String imagePath;
@@ -15,15 +12,11 @@ public class Wall {
     private int width;
     private Wall next;
     private Wall prev;
-    private FileInputStream inputStream;
-    private Image image;
     private ImageView imageView;
-<<<<<<< HEAD
     private Button keyButton;  
     private boolean hasKey;
-=======
-
->>>>>>> main
+    private boolean hasDoor;
+    private Button doorButton;
 
     public Wall()
     {
@@ -57,6 +50,23 @@ public class Wall {
         this.keyButton.setVisible(hasKey);  
     }
 
+    public Wall(boolean hasKey, boolean hasDoor) {
+        this.hasKey = hasKey;
+        this.keyButton = new Button("Pick up key");
+        this.keyButton.setVisible(hasKey);  
+
+        this.hasDoor = hasDoor;
+        this.doorButton = new Button();
+        this.doorButton.setVisible(hasDoor());  
+        this.doorButton.setLayoutX(193);  
+        this.doorButton.setLayoutY(210);
+        this.doorButton.setPrefWidth(65);
+        this.doorButton.setPrefHeight(230);
+        this.doorButton.setOpacity(0);
+
+        this.doorButton.setVisible(hasDoor);  
+    }
+
     // gets key
     public Button getKeyButton() {
         return keyButton;
@@ -71,6 +81,22 @@ public class Wall {
     public void setKey(boolean hasKey) {
         this.hasKey = hasKey;
         keyButton.setVisible(hasKey);
+    }
+
+    // gets key
+    public Button getDoorButton() {
+        return doorButton;
+    }
+
+    // if has key
+    public boolean hasDoor() {
+        return hasDoor;
+    }
+
+    // makes key visible
+    public void setDoor(boolean hasDoor) {
+        this.hasDoor = hasDoor;
+        doorButton.setVisible(hasDoor);
     }
 
     // Getters

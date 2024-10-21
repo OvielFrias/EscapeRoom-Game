@@ -1,5 +1,10 @@
 
+
 public class Room {
+
+    public interface RoomActionCallback {
+        void onKeyCollected(String message);
+    }    
     // A room has 4 walls
     private Wall wall1;
     private Wall wall2;
@@ -7,13 +12,16 @@ public class Room {
     private Wall wall4;
 
     private Inventory inventory;  
-    private KeyProvider keyProvider;  
+    private KeyProvider keyProvider; 
+    
+    private RoomActionCallback callback;
 
     // Used to keep track of the current wall
     private Wall current;
 
     // Constructor (roomNumber and taskName are now passed)
-    public Room(int roomNumber, String taskName) {
+    public Room(int roomNumber, String taskName, RoomActionCallback callback) {
+        this.callback = callback;
         // Initialize the inventory with a capacity of 10
         inventory = new Inventory(10);
 
@@ -109,7 +117,9 @@ public class Room {
                 wall.getKeyButton().setVisible(false);
     
                 // Move the task completion message here
-                System.out.println("You completed " + task + " and got a " + keyColor + " key!");
+                if (callback != null) {
+                    callback.onKeyCollected("You completed " + task + " and got a " + keyColor + " key!");
+                }
             }
         });
     }    

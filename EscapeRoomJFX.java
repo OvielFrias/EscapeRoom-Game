@@ -11,22 +11,24 @@ public class EscapeRoomJFX extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) throws FileNotFoundException{
+    public void start(Stage primaryStage) throws FileNotFoundException {
         // Creates the Stage and sets properties.
         primaryStage.setTitle("Escape the Room");
-        primaryStage.setWidth(720);  
-        primaryStage.setHeight(510); 
+        primaryStage.setWidth(1000);  // Increase width to accommodate the text box
+        primaryStage.setHeight(530);  // Increase height to match the layout
         primaryStage.centerOnScreen();
-        // primaryStage.setFullScreen(true);
+        
         // Objects to load the scene.
         AnchorPane root = new AnchorPane();
         Scene scene = new Scene(root);
-        // Sets the scenes from the MainMenu class file to
+        
+        // Sets the scenes from the MainMenu class file
         primaryStage.setScene(scene);
         MainMenu mainMenu = new MainMenu(primaryStage);
         primaryStage.getScene().setRoot(mainMenu.getMainMenu());
         primaryStage.show();
     }
+    
 }
 // Initializes the scene in a class
 //test.setOnAction(value -> {

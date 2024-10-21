@@ -1,5 +1,6 @@
 import javafx.application.Platform;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;  
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.ImageView;
@@ -9,18 +10,35 @@ import java.io.FileNotFoundException;
 
 public class Level {
 
-    private final AnchorPane root;
+    private final AnchorPane root;  
+    private final TextArea infoBox;  
 
     public Level(Stage stage, int level) throws FileNotFoundException {
+        root = new AnchorPane();
+
+        // Initialize the TextArea for displaying messages
+        infoBox = new TextArea();
+        infoBox.setEditable(false);
+        infoBox.setPrefWidth(250);
+        infoBox.setPrefHeight(400);
+        AnchorPane.setRightAnchor(infoBox, 10.0);
+        AnchorPane.setTopAnchor(infoBox, 200.0);
+        AnchorPane.setBottomAnchor(infoBox, 10.0);
+        infoBox.setText("You wake up in a mysterious room!\nSearch the room to find clues.\n");
+
+        // Add the text box to the root layout 
+        root.getChildren().add(infoBox);
+
         // Create a task name based on the room number
         String taskName = "Task" + level;
 
         // Room instance created depending on the level
-        Room room = new Room(level, taskName);  // Pass the task name to the room
-        root = new AnchorPane();
-        Boolean nextLevelButtonVisibility = false;
+        Room room = new Room(level, taskName, message -> {
+            infoBox.appendText(message + "\n");
+        });
 
         // Check if the next level exists
+        Boolean nextLevelButtonVisibility = false;
         File file = new File("resources/Rooms/" + (level + 1));
         if (file.exists()) {
             nextLevelButtonVisibility = true;
@@ -30,36 +48,35 @@ public class Level {
 
         // Buttons declarations
         Button moveRightButton = new Button("Move right");
-        moveRightButton.setLayoutX(630);
+        moveRightButton.setLayoutX(650);  
         moveRightButton.setLayoutY(200);
         moveRightButton.setVisible(true);
 
         Button moveLeftButton = new Button("Move left");
-        moveLeftButton.setLayoutX(0);
+        moveLeftButton.setLayoutX(10);  
         moveLeftButton.setLayoutY(200);
         moveLeftButton.setVisible(true);
 
         Button quitButton = new Button("Quit Game");
-        quitButton.setLayoutX(0);
-        quitButton.setLayoutY(400);
+        quitButton.setLayoutX(10);
+        quitButton.setLayoutY(430);
         quitButton.setVisible(true);
 
         Button nextLevelButton = new Button("Next level");
-        nextLevelButton.setLayoutX(600);
-        nextLevelButton.setLayoutY(400);
+        nextLevelButton.setLayoutX(650);  
+        nextLevelButton.setLayoutY(500);
         nextLevelButton.setVisible(nextLevelButtonVisibility);
 
         // Button simulating completing or winning Level 1
         Button winButton = new Button("Complete Level 1");
-        winButton.setLayoutX(200);
+        winButton.setLayoutX(400);
         winButton.setLayoutY(300);
         winButton.setVisible(true);
 
-
+        // Get the current room content
         Button doorButton = room.getCurrent().getDoorButton();
         doorButton.setVisible(false);
-        switch (level) 
-        {
+        switch (level) {
             case 1:
                 nextLevelButton.setVisible(false);
                 doorButton.setVisible(room.getCurrent().hasDoor());  
@@ -78,26 +95,27 @@ public class Level {
         // Key Button positioning and styling
         ImageView imageView = room.getCurrent().createImageView(); 
         Button keyButton = room.getCurrent().getKeyButton(); 
-
-        // Set the position of the key button
-        keyButton.setLayoutX(300);  
-        keyButton.setLayoutY(400);  
-        // Only visible if the wall still has the key
+        keyButton.setLayoutX(350);  
+        keyButton.setLayoutY(430);  
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
 
-        // Add the button to the pane along with the wall image
+        // Add content to a pane and attach it to the root
         Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton);
+        AnchorPane.setLeftAnchor(pane, 0.0);  
+        AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
 
-        // Buttons actions
+        // Button actions
         moveRightButton.setOnAction(value -> {
             room.moveRight();
             try {
                 Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton);
+                AnchorPane.setLeftAnchor(pane1, 0.0);
+                AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
             } catch (FileNotFoundException e) {
-                System.out.println("File not found");
+                infoBox.appendText("File not found.\n");  
             }
         });
 
@@ -105,44 +123,43 @@ public class Level {
             room.moveLeft();
             try {
                 Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton);
+                AnchorPane.setLeftAnchor(pane2, 0.0);
+                AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);
             } catch (FileNotFoundException e) {
-                System.out.println("File not found");
+                infoBox.appendText("File not found.\n");  
             }
         });
 
         quitButton.setOnAction(value -> {
-            Platform.exit();  // Exits the application
+            infoBox.appendText("Game quit.\n");  
+            Platform.exit();  
         });
 
-        // Verifies if the player has the correct key to move forward
+        // Check if the player has the correct key and set up moving to next level
         nextLevelButton.setOnAction(value -> {
-            // Use the task name to get the required key color from the KeyProvider
             String requiredKey = room.getKeyProvider().getKey(taskName);
-        
-            // Check if the player has the correct key in their inventory
             boolean hasKey = room.getInventory().getItems().stream()
                     .anyMatch(item -> item.getName().equals(requiredKey));
         
             if (hasKey) {
-                // If the player has the key, move to the next level
+                infoBox.appendText("Correct key: " + requiredKey + "\n"); 
                 try {
                     Level nextLevel = new Level(stage, level + 1);
                     stage.getScene().setRoot(nextLevel.getLevel());
                 } catch (FileNotFoundException e) {
-                    System.out.println("FILE NOT FOUND at Level.java nextLevelButton");
+                    infoBox.appendText("FILE NOT FOUND at Level.java nextLevelButton\n");
                 }
             } else {
-                // If the player doesn't have the key, display the error message
-                System.out.println("You need a " + requiredKey + " key to proceed.");
+                infoBox.appendText("You need a " + requiredKey + " key to proceed.\n");
             }
-        });        
+        });
 
-        // Simulate winning Level 1 and showing the options to continue or quit
         winButton.setOnAction(value -> {
-            winButton.setVisible(false);  
-            quitButton.setVisible(true);  
-            nextLevelButton.setVisible(true);  
+            winButton.setVisible(false);
+            quitButton.setVisible(true);
+            nextLevelButton.setVisible(true);
+            infoBox.appendText("Level completed!\n"); 
         });
     }
 

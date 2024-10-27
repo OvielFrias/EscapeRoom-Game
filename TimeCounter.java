@@ -15,22 +15,23 @@ public class TimeCounter extends Task<Integer>
     private int hours;
     private int minutes;
     private int seconds;
+    private boolean countdown;
 
     // Constructor
-    public TimeCounter(int timeLimit)
+    public TimeCounter(boolean countdown,int timeLimit)
     {
         
         System.out.println("Creating TimeCounter Object: ");
         this.timeLimit = timeLimit;
         this.remainingTime = timeLimit;
-
+        this.countdown = countdown;
 
     }
 
     
     @Override 
     protected Integer call()
-    {   
+    {   int num = 0;
         System.out.println("IN CALL()");
         while(true)
         {
@@ -41,22 +42,29 @@ public class TimeCounter extends Task<Integer>
             count++;
             remainingTime--;
 
+            
+            if(countdown==true){
+                num = remainingTime;
+            }else{
+                num = count;
+            }
+            
             // calculate hours, minutes, and seconds
-            if(count >= 3600){
-                seconds = count % 60;
-                minutes = (count - seconds)/60;
+            if(num >= 3600){
+                seconds = num % 60;
+                minutes = (num - seconds)/60;
                 
                 if(minutes >59){
                     int temp = minutes;
                     minutes = minutes %60;
                     hours = (temp - minutes)/60;
                 }
-            }else if(count >= 60){
-                seconds = count % 60;
-                minutes = (count - seconds)/60;
+            }else if(num >= 60){
+                seconds = num % 60;
+                minutes = (num - seconds)/60;
                 hours = 0;
             }else{
-                seconds = count;
+                seconds = num;
                 minutes = 0;
                 hours = 0;
             }
@@ -91,9 +99,14 @@ public class TimeCounter extends Task<Integer>
                 secondsMessage = "00";
             }
             // update message
-            taskMessage = hoursMessage+minutesMessage+secondsMessage;
-            updateMessage("TIMER: "+taskMessage);
-            updateProgress(count,timeLimit);
+            if(countdown==false){
+                taskMessage = "TIMER: "+hoursMessage+minutesMessage+secondsMessage;
+            }else{
+                taskMessage = "COUNTDOWN: "+hoursMessage+minutesMessage+secondsMessage;
+            }
+            
+            updateMessage(taskMessage);
+            updateProgress(num,timeLimit);
             updateValue(remainingTime);
             
             try {
@@ -104,7 +117,7 @@ public class TimeCounter extends Task<Integer>
             }
         }
     
-        return count;
+        return num;
     }
 
 }

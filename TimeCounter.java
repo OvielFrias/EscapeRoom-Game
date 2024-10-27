@@ -34,7 +34,6 @@ public class TimeCounter extends Task<Integer>
         System.out.println("IN CALL()");
         while(true)
         {
-   
             if(isCancelled()){
                 updateMessage("Cancelled");
                 break;
@@ -42,7 +41,7 @@ public class TimeCounter extends Task<Integer>
             count++;
             remainingTime--;
 
-            // construct message for clock label updates
+            // calculate hours, minutes, and seconds
             if(count >= 3600){
                 seconds = count % 60;
                 minutes = (count - seconds)/60;
@@ -62,11 +61,12 @@ public class TimeCounter extends Task<Integer>
                 hours = 0;
             }
 
+            // blank strings to create final message
             String hoursMessage = "";
             String minutesMessage = "";
             String secondsMessage = "";
 
-           
+           // Put together each part of the message
             if(hours >0 && hours < 10){
                 hoursMessage = "0"+hours+":";
             }else if(hours >=10){
@@ -90,12 +90,12 @@ public class TimeCounter extends Task<Integer>
             }else{
                 secondsMessage = "00";
             }
+            // update message
             taskMessage = hoursMessage+minutesMessage+secondsMessage;
             updateMessage("TIMER: "+taskMessage);
             updateProgress(count,timeLimit);
             updateValue(remainingTime);
             
-
             try {
                 Thread.sleep(1000l);
             } catch (Exception e) {
@@ -107,20 +107,4 @@ public class TimeCounter extends Task<Integer>
         return count;
     }
 
-
-
-    public void updateTime()
-    {
-        currentTime = System.currentTimeMillis() - startTime;
-    }
-
-    public long getTime()
-    {
-        return currentTime;
-    }
-
-    public long getTimeInSeconds()
-    {
-        return currentTime / 1000;
-    }
 }

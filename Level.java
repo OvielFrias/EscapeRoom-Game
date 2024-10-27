@@ -1,12 +1,22 @@
 import javafx.application.Platform;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;  
+import javafx.scene.control.TextArea; 
+import javafx.scene.control.Label; 
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import java.io.File;
 import java.io.FileNotFoundException;
+
+import javafx.beans.binding.Bindings;
+import javafx.concurrent.Task;
+import javafx.scene.text.Font;
+
+import java.util.Timer;
+import java.util.TimerTask;
+
+
 
 public class Level {
 
@@ -15,6 +25,30 @@ public class Level {
 
     public Level(Stage stage, int level) throws FileNotFoundException {
         root = new AnchorPane();
+
+ 
+        // make clock
+        
+        
+        
+        Label clockLabel = new Label("PLACEHOLDER CLOCK");
+        clockLabel.setFont(new Font("Arial",24));
+        TimeCounter timerTask = new TimeCounter(100);
+
+        Thread thread = new Thread(timerTask);
+        thread.setDaemon(true);
+        thread.start();
+        
+        TextArea txt = new TextArea("TEXT AREA");
+        
+        clockLabel.textProperty().bind( Bindings.convert(timerTask.messageProperty()));
+        clockLabel.setPrefWidth(200);
+        clockLabel.setPrefHeight(40);
+        //clockLabel.setEditable(false);
+        AnchorPane.setRightAnchor(clockLabel, 100.0);
+        AnchorPane.setTopAnchor(clockLabel, 10.0);
+        AnchorPane.setBottomAnchor(clockLabel, 100.0);
+        root.getChildren().add(clockLabel);
 
         // Initialize the TextArea for displaying messages
         infoBox = new TextArea();
@@ -101,7 +135,7 @@ public class Level {
         keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
 
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
@@ -110,7 +144,7 @@ public class Level {
         moveRightButton.setOnAction(value -> {
             room.moveRight();
             try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton);
+                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel);
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -122,7 +156,7 @@ public class Level {
         moveLeftButton.setOnAction(value -> {
             room.moveLeft();
             try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton);
+                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton,clockLabel);
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);

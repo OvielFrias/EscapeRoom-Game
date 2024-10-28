@@ -20,19 +20,15 @@ public class TimeCounter extends Task<Integer>
     // Constructor
     public TimeCounter(boolean countdown,int timeLimit)
     {
-        
-        System.out.println("Creating TimeCounter Object: ");
         this.timeLimit = timeLimit;
         this.remainingTime = timeLimit;
         this.countdown = countdown;
-
     }
 
     
     @Override 
     protected Integer call()
     {   int num = 0;
-        System.out.println("IN CALL()");
         while(true)
         {
             if(isCancelled()){

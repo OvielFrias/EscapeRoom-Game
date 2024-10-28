@@ -8,24 +8,23 @@ public class PuzzleManager {
     }
 
     public boolean areAllPuzzlesSolved() {
-        for (Puzzle puzzle : puzzles) {
-            if (!puzzle.isSolved()) {
-                return false;
-            }
-        }
-        return true;
+        return puzzles.stream().allMatch(Puzzle::isSolved);
     }
 
     public Puzzle getNextPuzzle() {
-        for (Puzzle puzzle : puzzles) {
-            if (!puzzle.isSolved()) {
-                return puzzle;
-            }
-        }
-        return null;  // All puzzles solved
+        return puzzles.stream().filter(p -> !p.isSolved()).findFirst().orElse(null);
     }
 
     public void giveHint(Puzzle puzzle) {
         System.out.println(puzzle.getHint().getMessage());
+    }
+
+    public void resetPuzzles() {
+        puzzles.forEach(p -> {
+            p.setSolved(false);
+            if (p instanceof SimplePuzzle) {
+                ((SimplePuzzle) p).resetAttempts();
+            }
+        });
     }
 }

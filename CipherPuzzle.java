@@ -20,8 +20,11 @@ public class CipherPuzzle extends Puzzle {
 
     @Override
     public Hint getHint() {
+        if(!hasRequiredItem()){
         return new Hint("You need the correct key to decrypt this message. Maybe a special item could help.");
     }
+        return new Hint("Check your inventory for something that could help with decryption.");
+}
 
     // Optionally check if player has the required item
     public boolean canAttempt(Inventory inventory) {

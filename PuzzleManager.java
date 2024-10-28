@@ -1,10 +1,13 @@
 import java.util.List;
+import java.util.function.Consumer;
 
 public class PuzzleManager {
     private List<Puzzle> puzzles;
+    private Consumer<String> hintDisplayMethod;
 
-    public PuzzleManager(List<Puzzle> puzzles) {
+    public PuzzleManager(List<Puzzle> puzzles, Consumer<String> hintDisplayMethod) {
         this.puzzles = puzzles;
+        this.hintDisplayMethod = hintDisplayMethod;
     }
 
     public boolean areAllPuzzlesSolved() {
@@ -16,12 +19,13 @@ public class PuzzleManager {
     }
 
     public void giveHint(Puzzle puzzle) {
-        System.out.println(puzzle.getHint().getMessage());
+        hintDisplayMethod.accept(puzzle.hintProperty().get());
     }
 
     public void resetPuzzles() {
         puzzles.forEach(p -> {
             p.setSolved(false);
+            p.updateHint();
             if (p instanceof SimplePuzzle) {
                 ((SimplePuzzle) p).resetAttempts();
             }

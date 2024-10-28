@@ -4,6 +4,7 @@ public class SimplePuzzle extends Puzzle {
     private int attempts = 0;
 
     public SimplePuzzle(String question, String answer) {
+        super();
         this.question = question;
         this.answer = answer;
     }
@@ -19,19 +20,17 @@ public class SimplePuzzle extends Puzzle {
     }
 
     @Override
-    public Hint getHint() {
-        if(attempts < 3){
-        return new Hint("Think carefully about the clues you've found. Maybe the answer is simpler than it seems.");
-    }else{
-        return new Hint("Still stuck? The answer might relate more directly to your recent discoveries.");
-    }
-}
-    
-    public void resetAttempts(){
-        attempts = 0; //Resets attempt count to zero
+    public void updateHint() {
+        if (isSolved()) {
+            hintProperty().set("Congratulations! Puzzle solved.");
+        } else if (attempts < 3) {
+            hintProperty().set("Think carefully. Maybe the answer is simpler than it seems.");
+        } else {
+            hintProperty().set("Still stuck? The answer might relate more directly to your recent discoveries.");
+        }
     }
 
-        public String getQuestion() {
-        return question;  // This will be shown to the player
+    public String getQuestion() {
+        return question;
     }
 }

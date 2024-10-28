@@ -1,17 +1,20 @@
 public class CipherPuzzle extends Puzzle {
     private String encryptedMessage;
     private String solution;
-    private Item requiredItem;  // Could be a decryption key or similar
+    private Item requiredItem;
+    private Inventory inventory;
 
-    public CipherPuzzle(String encryptedMessage, String solution, Item requiredItem) {
+    public CipherPuzzle(String encryptedMessage, String solution, Item requiredItem, Inventory inventory) {
+        super();
         this.encryptedMessage = encryptedMessage;
         this.solution = solution;
         this.requiredItem = requiredItem;
+        this.inventory = inventory;
     }
 
     @Override
     public boolean solve(String attempt) {
-        if (attempt.equals(solution)) {
+        if (inventory.getItems().contains(requiredItem) && attempt.equals(solution)) {
             setSolved(true);
             return true;
         }
@@ -19,20 +22,15 @@ public class CipherPuzzle extends Puzzle {
     }
 
     @Override
-    public Hint getHint() {
-        if(!hasRequiredItem()){
-        return new Hint("You need the correct key to decrypt this message. Maybe a special item could help.");
+    public void updateHint() {
+        if (!inventory.getItems().contains(requiredItem)) {
+            hintProperty().set("You need the correct key to decrypt this message.");
+        } else {
+            hintProperty().set("Check your inventory for something that could help with decryption.");
+        }
     }
-        return new Hint("Check your inventory for something that could help with decryption.");
-}
 
-    // Optionally check if player has the required item
-    public boolean canAttempt(Inventory inventory) {
-        return inventory.getItems().contains(requiredItem);
-    }
-    // Retrieves the encrypted message to display to the player
     public String getEncryptedMessage() {
         return encryptedMessage;
     }
-    
 }

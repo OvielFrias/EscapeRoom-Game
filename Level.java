@@ -3,6 +3,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea; 
 import javafx.scene.control.Label; 
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -22,7 +23,7 @@ import java.util.TimerTask;
 public class Level {
 
     private final AnchorPane root;  
-    private final TextArea infoBox;  
+    private final TextArea infoBox;
   
 
     public Level(Stage stage, int level) throws FileNotFoundException {
@@ -83,6 +84,11 @@ public class Level {
             infoBox.appendText(message + "\n");
         });
 
+        // Inventory Menu adding to AnchorPane
+        AnchorPane.setRightAnchor(room.getInventoryDisplay().getInventoryBox(), 10.0);
+        AnchorPane.setTopAnchor(room.getInventoryDisplay().getInventoryBox(), 10.0);
+        root.getChildren().add(room.getInventoryDisplay().getInventoryBox());
+
         // Check if the next level exists
         Boolean nextLevelButtonVisibility = false;
         File file = new File("resources/Rooms/" + (level + 1));
@@ -129,6 +135,7 @@ public class Level {
                 doorButton.setOnAction(value -> {
                     nextLevelButton.fire();
                 });
+                
                 break;
             case 2:
                 break;
@@ -146,17 +153,28 @@ public class Level {
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
 
+
+
+        GridPane gridPane = room.getCurrent().getItemProvider().getGridPane();
+        gridPane.setVisible(room.getCurrent().getItemProvider().hasItems());
+
+
+
+
+        
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton,
+         clockLabel,remainingTimeLabel, gridPane);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
-        root.getChildren().add(pane);
+        root.getChildren().addAll(pane);
 
         // Button actions
         moveRightButton.setOnAction(value -> {
             room.moveRight();
             try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel);
+                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(),
+                 moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -168,7 +186,8 @@ public class Level {
         moveLeftButton.setOnAction(value -> {
             room.moveLeft();
             try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel);
+                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(),
+                 moveLeftButton, moveRightButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);
@@ -207,6 +226,7 @@ public class Level {
             nextLevelButton.setVisible(true);
             infoBox.appendText("Level completed!\n"); 
         });
+
     }
 
     public AnchorPane getLevel() {

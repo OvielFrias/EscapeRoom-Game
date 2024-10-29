@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "MainMenu",
+            "request": "launch",
+            "mainClass": "MainMenu",
+            "projectName": "cs371-fa2024-teamproject-escaperoom_d3b50796"
+        },
+        {
+            "type": "java",
+            "name": "EscapeRoomJFX",
+            "request": "launch",
+            "mainClass": "EscapeRoomJFX",
+            "projectName": "cs371-fa2024-teamproject-escaperoom_d3b50796"
+        },
+        {
+            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"

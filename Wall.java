@@ -3,6 +3,9 @@ import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.Node;
+
 
 
 public class Wall {
@@ -17,6 +20,9 @@ public class Wall {
     private boolean hasKey;
     private boolean hasDoor;
     private Button doorButton;
+    private ItemProvider itemProvider;
+    private GridPane gridPane;
+    private boolean hasItems;
 
     public Wall()
     {
@@ -65,6 +71,30 @@ public class Wall {
         this.doorButton.setOpacity(0);
 
         this.doorButton.setVisible(hasDoor);  
+    }
+
+    public Wall(String name, boolean hasKey, boolean hasDoor) {
+        this.hasKey = hasKey;
+        this.keyButton = new Button("Pick up key");
+        this.keyButton.setVisible(hasKey);  
+
+        this.hasDoor = hasDoor;
+        this.doorButton = new Button();
+        this.doorButton.setVisible(hasDoor());  
+        this.doorButton.setLayoutX(193);  
+        this.doorButton.setLayoutY(210);
+        this.doorButton.setPrefWidth(65);
+        this.doorButton.setPrefHeight(230);
+        this.doorButton.setOpacity(0);
+
+        this.doorButton.setVisible(hasDoor);  
+
+        this.wallName = name;
+
+        itemProvider = new ItemProvider();
+        this.gridPane = itemProvider.addButtonSet(name);
+        this.hasItems = itemProvider.hasItems();
+
     }
 
     // gets key
@@ -167,4 +197,8 @@ public class Wall {
         this.prev = prevWall;
     }
 
+
+    public ItemProvider getItemProvider() {
+        return this.itemProvider;
+    }
 }

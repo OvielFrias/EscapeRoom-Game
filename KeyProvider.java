@@ -1,10 +1,10 @@
 public class KeyProvider {
 
-    public String getKey(String task) {
+    public String getKey(String wallname) {
         String keyColor = null;
 
         // Determine the key color based on the task
-        switch (task) {
+        switch (wallname) {
             case "Task1":
                 keyColor = "Blue";
                 break;

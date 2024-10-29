@@ -73,6 +73,7 @@ public class MainMenu extends Application{
         VBox vbox = new VBox(enter, test, exit);
         root.setBackground(new Background(backgroundImage));
         root.getChildren().add(vbox);
+
     }
 
     public AnchorPane getMainMenu() {

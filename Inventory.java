@@ -4,6 +4,7 @@ import java.util.List;
 public class Inventory {
     private List<Item> items;  // List to hold items
     private int capacity;       // Maximum number of items
+    public Object item;
 
     public Inventory(int capacity) {
         this.capacity = capacity;

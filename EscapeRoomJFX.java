@@ -21,17 +21,13 @@ public class EscapeRoomJFX extends Application {
         // Objects to load the scene.
         AnchorPane root = new AnchorPane();
         Scene scene = new Scene(root);
-        
+
+
+
         // Sets the scenes from the MainMenu class file
         primaryStage.setScene(scene);
         MainMenu mainMenu = new MainMenu(primaryStage);
         primaryStage.getScene().setRoot(mainMenu.getMainMenu());
         primaryStage.show();
     }
-    
 }
-// Initializes the scene in a class
-//test.setOnAction(value -> {
-//    MainMenu mainMenu = new MainMenu(primaryStage);
-//    primaryStage.getScene().setRoot(mainMenu.getMainMenu());
-//});

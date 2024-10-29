@@ -1,9 +1,11 @@
-
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
 
 public class Room {
 
     public interface RoomActionCallback {
         void onKeyCollected(String message);
+        //void onInventoryUpdated(Inventory inventory);
     }    
     // A room has 4 walls
     private Wall wall1;
@@ -13,8 +15,12 @@ public class Room {
 
     private Inventory inventory;  
     private KeyProvider keyProvider; 
+    private InventoryDisplay inventoryDisplay;
     
     private RoomActionCallback callback;
+
+    private GridPane gridPane;
+    private ItemProvider itemProvider;
 
     // Used to keep track of the current wall
     private Wall current;
@@ -22,17 +28,19 @@ public class Room {
     // Constructor (roomNumber and taskName are now passed)
     public Room(int roomNumber, String taskName, RoomActionCallback callback) {
         this.callback = callback;
+
         // Initialize the inventory with a capacity of 10
         inventory = new Inventory(10);
+        this.inventoryDisplay = new InventoryDisplay(inventory);
 
         // Initialize the key provider
         keyProvider = new KeyProvider();
 
         // Initialize walls with wall1 having the key
-        this.wall1 = new Wall(true, true); 
-        this.wall2 = new Wall(false, false);
-        this.wall3 = new Wall(false, false);
-        this.wall4 = new Wall(false, false);
+        this.wall1 = new Wall("wall1", true, true); 
+        this.wall2 = new Wall("wall2", false, false);
+        this.wall3 = new Wall("wall3", false, false);
+        this.wall4 = new Wall("wall4", false, false);
 
         // Set the current starting wall to wall1
         this.current = this.wall1;
@@ -58,11 +66,28 @@ public class Room {
         // Set up key interaction for the wall based on the taskName
         setupKeyInteraction(wall1, taskName); 
         setupDoorInteraction(wall1);
+
+        itemProvider = new ItemProvider();
+        this.gridPane = itemProvider.addButtonSet(taskName);
+
+        wall1.setHammer(true);
+        wall2.setHammer(false);
+        wall3.setHammer(false);
+        wall4.setHammer(false);
+    }
+
+    public Room(int level, String taskName, Object object) {
+        //TODO Auto-generated constructor stub
     }
 
     // Getter for the current wall
     public Wall getCurrent() {
         return this.current;
+    }
+
+    public ItemProvider getButtonSet() {
+        //gridPane.setVisible(false);
+        return this.itemProvider;
     }
 
     // Move to the right wall (next)
@@ -98,6 +123,10 @@ public class Room {
         return this.inventory;
     }
 
+    public InventoryDisplay getInventoryDisplay() {
+        return this.inventoryDisplay;
+    }
+
     // Set up the key interaction for a specific wall and task
     private void setupKeyInteraction(Wall wall, String task) {
         // Add key button interaction
@@ -120,6 +149,7 @@ public class Room {
                 if (callback != null) {
                     callback.onKeyCollected("You completed " + task + " and got a " + keyColor + " key!");
                 }
+                inventoryDisplay.updateInventory(inventory);
             }
         });
     }    
@@ -138,5 +168,24 @@ public class Room {
         });
     }
     
+    public void setupHammerInteraction(Wall wall) {
+        Button hammerButton = itemProvider.getHammerButton();
+
+        if (hammerButton == null) {
+            System.out.println("Hammer button is null!");
+             return; // Prevent further action
+        }
+        hammerButton.setOnAction(e -> {
+            if (wall.hasHammer()) {
+                inventory.addItem(itemProvider.gethammer());
+                inventoryDisplay.updateInventory(inventory);
+                hammerButton.setVisible(false);
+            }
+            
+        });
+
+
+
+    }
 } // end of class
 

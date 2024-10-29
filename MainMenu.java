@@ -19,8 +19,6 @@ public class MainMenu extends Application{
 
     private final AnchorPane root;
 
-
-
     public MainMenu(Stage stage) throws FileNotFoundException{
 
 
@@ -72,6 +70,7 @@ public class MainMenu extends Application{
         VBox vbox = new VBox(enter, test, exit);
         root.setBackground(new Background(backgroundImage));
         root.getChildren().add(vbox);
+
     }
 
     public AnchorPane getMainMenu() {

@@ -1,5 +1,4 @@
 import javafx.scene.control.Button;
-import javafx.scene.layout.GridPane;
 
 public class Room {
 
@@ -167,6 +166,7 @@ public class Room {
         });
     }
 
+    // Set up the Planks interaction for a specific wall
     private void setupPlanksInteraction(Wall wall) {
         Button planksButton = wall.getItemProvider().getPlanksButton();
         wall.getItemProvider().getPlanksButton().setOnAction(e -> {

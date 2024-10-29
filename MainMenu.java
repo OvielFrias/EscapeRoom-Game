@@ -51,7 +51,7 @@ public class MainMenu extends Application{
             )
         );
         // Creates buttons and effects.
-        Button enter = new Button("enter");
+        Button enter = new Button("Enter");
         enter.setOnAction(value -> {
             enter.setOnAction(null);
             try{
@@ -64,8 +64,8 @@ public class MainMenu extends Application{
             }
             
         });
-        Button test = new Button("idk");
-        Button exit = new Button("exit");
+        Button test = new Button("Leaderboard");
+        Button exit = new Button("Exit");
         exit.setOnAction(value -> {
             stage.close();
         });

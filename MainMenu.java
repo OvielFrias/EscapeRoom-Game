@@ -11,6 +11,7 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -21,7 +22,7 @@ public class MainMenu extends Application{
 
 
 
-    public MainMenu(Stage stage) throws FileNotFoundException{
+    public MainMenu(Stage stage, MediaPlayer mediaPlayer) throws FileNotFoundException{
 
 
 

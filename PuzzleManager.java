@@ -22,13 +22,5 @@ public class PuzzleManager {
         hintDisplayMethod.accept(puzzle.hintProperty().get());
     }
 
-    public void resetPuzzles() {
-        puzzles.forEach(p -> {
-            p.setSolved(false);
-            p.updateHint();
-            if (p instanceof SimplePuzzle) {
-                ((SimplePuzzle) p).resetAttempts();
-            }
-        });
+
     }
-}

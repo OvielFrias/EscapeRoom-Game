@@ -1,26 +1,33 @@
 <project name="EscapeRoomJFX" default="run" basedir=".">
+
+    <!-- Clean Target -->
     <target name="clean">
-         <delete>
-            <fileset dir="." includes="*.class"/>
-         </delete>
+        <delete dir="bin" />
     </target>
 
-    <target name="compile" depends="clean" >
-        <javac includeantruntime="false" srcdir="." debug="true" >
+    <!-- Initialize Directory Structure -->
+    <target name="init">
+        <mkdir dir="bin" />
+    </target>
+
+    <!-- Compile Target -->
+    <target name="compile" depends="clean,init">
+        <javac includeantruntime="false" srcdir="." destdir="bin" debug="true">
             <compilerarg value="--module-path"/>
             <compilerarg value="javafx-sdk-21.0.4/lib"/>
             <compilerarg value="--add-modules"/>
-            <compilerarg value="javafx.controls,javafx.fxml"/>
+            <compilerarg value="javafx.controls,javafx.fxml,javafx.media"/>
         </javac>
     </target>
 
+    <!-- Run Target -->
     <target name="run" depends="compile">
-        <java fork="true" classname="EscapeRoomJFX" >
+        <java fork="true" classname="EscapeRoomJFX" classpath="bin">
             <jvmarg value="--module-path"/>
             <jvmarg value="javafx-sdk-21.0.4/lib"/>
             <jvmarg value="--add-modules"/>
-            <jvmarg value="javafx.controls"/>
-            <jvmarg value="EscapeRoomJFX"/>
+            <jvmarg value="javafx.controls,javafx.fxml,javafx.media"/>
         </java>
     </target>
+
 </project>

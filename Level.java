@@ -153,19 +153,18 @@ public class Level {
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
 
-        GridPane gridPane = room.getButtonSet().getGridPane();
 
 
-
-
-
+        GridPane gridPane = room.getCurrent().getItemProvider().getGridPane();
+        gridPane.setVisible(room.getCurrent().getItemProvider().hasItems());
 
 
 
 
         
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, gridPane);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton,
+         clockLabel,remainingTimeLabel, gridPane);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().addAll(pane);
@@ -175,7 +174,7 @@ public class Level {
             room.moveRight();
             try {
                 Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(),
-                 moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, gridPane);
+                 moveRightButton, moveLeftButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -188,7 +187,7 @@ public class Level {
             room.moveLeft();
             try {
                 Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(),
-                 moveLeftButton, moveRightButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, gridPane);
+                 moveLeftButton, moveRightButton, quitButton, nextLevelButton,clockLabel,remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);

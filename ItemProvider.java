@@ -6,13 +6,14 @@ import javafx.scene.layout.RowConstraints;
 public class ItemProvider {
 
     private Button hammerButton;
+    private Button planksButton;
     private Item hammer;
+    private Item planks;
     private GridPane gridPane;
-    private int[] map;
+    private boolean exists;
 
     public GridPane addButtonSet(String task) {
         gridPane = new GridPane();
-        map = new int[] {1};
         ColumnConstraints colConstraints = new ColumnConstraints();
         colConstraints.setPrefWidth(100);
         gridPane.getColumnConstraints().add(colConstraints);
@@ -22,17 +23,23 @@ public class ItemProvider {
         gridPane.getRowConstraints().add(rowConstraints);
 
         switch (task) {
-            case "Task1":
-                hammerButton = new Button("Hammer obtain");
-                gridPane.add(hammerButton, 0,0);
+            case "wall1":
+                exists = false;
+                break;
+            case "wall2":   
+                exists = true;
+                planksButton = new Button("planks");
+                gridPane.add(planksButton, 10, 50);
+                planks = new Item("Planks", ItemType.GENERIC_ITEM, 2);
+                break;
+            case "wall3":
+                exists = true;
+                hammerButton = new Button("hammer");
+                gridPane.add(hammerButton, 50, 50);
                 hammer = new Item("Hammer", ItemType.TOOL, 1);
-                map = new int[1];
                 break;
-            case "Task2":
-                
-                break;
-            case "Task3":
-                
+            case "wall4":
+                exists = false;
                 break;
             default:
                 break;
@@ -40,32 +47,27 @@ public class ItemProvider {
         return gridPane;
     }
 
-    public GridPane getGridPane() {
-        return gridPane;
+    public Item getHammer() {
+        return this.hammer;
     }
 
     public Button getHammerButton() {
-        return hammerButton;
+        return this.hammerButton;
     }
 
-    public Item gethammer() {
-        return hammer;
+    public GridPane getGridPane() {
+        return this.gridPane;
     }
 
-    public boolean compareMaps(int[] map2) {
+    public boolean hasItems(){
+        return exists;
+    }
 
-        if (this.map == map2)
-            return true;
+    public Button getPlanksButton() {
+        return planksButton;
+    }
 
-        if (this.map == null || map2 == null || this.map.length != map2.length)
-            return false;
-    
-        for (int i = 0; i < this.map.length; i++) {
-            if (this.map[i] != map2[i]) {
-                return false;
-            }
-        }
-        return true;
-
+    public Item getPlanks() {
+        return planks;
     }
 }

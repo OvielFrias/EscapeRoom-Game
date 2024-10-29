@@ -19,9 +19,6 @@ public class Room {
     
     private RoomActionCallback callback;
 
-    private GridPane gridPane;
-    private ItemProvider itemProvider;
-
     // Used to keep track of the current wall
     private Wall current;
 
@@ -66,14 +63,8 @@ public class Room {
         // Set up key interaction for the wall based on the taskName
         setupKeyInteraction(wall1, taskName); 
         setupDoorInteraction(wall1);
-
-        itemProvider = new ItemProvider();
-        this.gridPane = itemProvider.addButtonSet(taskName);
-
-        wall1.setHammer(true);
-        wall2.setHammer(false);
-        wall3.setHammer(false);
-        wall4.setHammer(false);
+        setupHammerInteraction(wall3);
+        setupPlanksInteraction(wall2);
     }
 
     public Room(int level, String taskName, Object object) {
@@ -83,11 +74,6 @@ public class Room {
     // Getter for the current wall
     public Wall getCurrent() {
         return this.current;
-    }
-
-    public ItemProvider getButtonSet() {
-        //gridPane.setVisible(false);
-        return this.itemProvider;
     }
 
     // Move to the right wall (next)
@@ -154,6 +140,7 @@ public class Room {
         });
     }    
 
+    // Set up the Door interaction for a specific wall
     private void setupDoorInteraction(Wall wall) {
         wall.getDoorButton().setOnAction(e -> {
             if (wall.hasDoor()) {
@@ -168,24 +155,29 @@ public class Room {
         });
     }
     
-    public void setupHammerInteraction(Wall wall) {
-        Button hammerButton = itemProvider.getHammerButton();
-
-        if (hammerButton == null) {
-            System.out.println("Hammer button is null!");
-             return; // Prevent further action
-        }
-        hammerButton.setOnAction(e -> {
-            if (wall.hasHammer()) {
-                inventory.addItem(itemProvider.gethammer());
+    // Set up the Hammer interaction for a specific wall
+    private void setupHammerInteraction(Wall wall) {
+        Button hammerButton = wall.getItemProvider().getHammerButton();
+        wall.getItemProvider().getHammerButton().setOnAction(e -> {
+            if (wall.getItemProvider().hasItems()) {
+                inventory.addItem(wall.getItemProvider().getHammer());
                 inventoryDisplay.updateInventory(inventory);
                 hammerButton.setVisible(false);
             }
-            
         });
-
-
-
     }
+
+    private void setupPlanksInteraction(Wall wall) {
+        Button planksButton = wall.getItemProvider().getPlanksButton();
+        wall.getItemProvider().getPlanksButton().setOnAction(e -> {
+            if (wall.getItemProvider().hasItems()) {
+                inventory.addItem(wall.getItemProvider().getPlanks());
+                inventoryDisplay.updateInventory(inventory);
+                planksButton.setVisible(false);
+            }
+        });
+    }
+
+
 } // end of class
 

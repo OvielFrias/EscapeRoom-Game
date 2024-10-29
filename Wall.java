@@ -3,6 +3,9 @@ import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.Node;
+
 
 
 public class Wall {
@@ -17,7 +20,9 @@ public class Wall {
     private boolean hasKey;
     private boolean hasDoor;
     private Button doorButton;
-    private boolean hasHammer;
+    private ItemProvider itemProvider;
+    private GridPane gridPane;
+    private boolean hasItems;
 
     public Wall()
     {
@@ -86,7 +91,10 @@ public class Wall {
 
         this.wallName = name;
 
-        
+        itemProvider = new ItemProvider();
+        this.gridPane = itemProvider.addButtonSet(name);
+        this.hasItems = itemProvider.hasItems();
+
     }
 
     // gets key
@@ -189,11 +197,8 @@ public class Wall {
         this.prev = prevWall;
     }
 
-    public void setHammer(boolean hasHammer) {
-        this.hasHammer = hasHammer;
-    }
 
-    public boolean hasHammer() {
-        return this.hasHammer;
+    public ItemProvider getItemProvider() {
+        return this.itemProvider;
     }
 }

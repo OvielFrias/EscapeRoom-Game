@@ -21,6 +21,4 @@ public class PuzzleManager {
     public void giveHint(Puzzle puzzle) {
         hintDisplayMethod.accept(puzzle.hintProperty().get());
     }
-
-
-    }
+}

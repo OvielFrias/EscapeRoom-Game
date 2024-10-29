@@ -9,6 +9,7 @@ public class SimplePuzzle extends Puzzle {
         this.answer = answer;
     }
 
+    // Solve the puzzle by checking if the given attempt matches the answer.
     @Override
     public boolean solve(String attempt) {
         attempts++;
@@ -19,6 +20,7 @@ public class SimplePuzzle extends Puzzle {
         return false;
     }
 
+    // Update the hint based on the number of attempts.
     @Override
     public void updateHint() {
         if (isSolved()) {

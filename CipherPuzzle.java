@@ -12,6 +12,7 @@ public class CipherPuzzle extends Puzzle {
         this.inventory = inventory;
     }
 
+    // Solve the puzzle by checking if the required item is in the inventory and if the answer matches the solution.
     @Override
     public boolean solve(String attempt) {
         if (inventory.getItems().contains(requiredItem) && attempt.equals(solution)) {
@@ -21,6 +22,7 @@ public class CipherPuzzle extends Puzzle {
         return false;
     }
 
+    // Update hint based on the presence of the required item.
     @Override
     public void updateHint() {
         if (!inventory.getItems().contains(requiredItem)) {

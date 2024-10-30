@@ -1,5 +1,10 @@
 import javafx.concurrent.Task;
 import javafx.application.Platform;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.io.File;
+import java.io.FileNotFoundException;
+
 
 public class TimeCounter extends Task<Integer>
 {
@@ -16,6 +21,8 @@ public class TimeCounter extends Task<Integer>
     private int minutes;
     private int seconds;
     private boolean countdown;
+    private MediaPlayer TickMp, TockMp;
+    private int tickTockCount;
 
     // Constructor
     public TimeCounter(boolean countdown,int timeLimit)
@@ -23,12 +30,42 @@ public class TimeCounter extends Task<Integer>
         this.timeLimit = timeLimit;
         this.remainingTime = timeLimit;
         this.countdown = countdown;
+        this.tickTockCount = 0;
     }
 
+    public void setupTickTock(){
+
+        File tickFile = new File("resources/Sounds/tick.mp3");
+
+        File tockFile = new File("resources/Sounds/tock.mp3");
+
+        if (!tickFile.exists()) {
+            System.out.println("Music file not found: " + tickFile);
+            return;
+        }
+
+        if (!tockFile.exists()) {
+            System.out.println("Music file not found: " + tockFile);
+            return;
+        }
+
+        try {
+            // Load and play the music file
+            Media tickSound = new Media(tickFile.toURI().toString());
+            this.TickMp = new MediaPlayer(tickSound);
+
+            Media tockSound = new Media(tockFile.toURI().toString());
+            this.TockMp = new MediaPlayer(tockSound);
+
+        } catch (Exception e) {
+            System.out.println("Error loading media file: " + e.getMessage());
+        }
+    }
     
     @Override 
     protected Integer call()
-    {   int num = 0;
+    {   
+        int num = 0;
         while(true)
         {
             if(isCancelled()){
@@ -104,6 +141,17 @@ public class TimeCounter extends Task<Integer>
             updateMessage(taskMessage);
             updateProgress(num,timeLimit);
             updateValue(remainingTime);
+
+            // play either tick or tock
+            if(tickTockCount % 2 == 0){
+                this.TickMp.play();
+                this.TockMp.stop();
+                
+            }else{
+                this.TockMp.play();
+                this.TickMp.stop();
+                
+            }
             
             try {
                 Thread.sleep(1000l);
@@ -111,6 +159,8 @@ public class TimeCounter extends Task<Integer>
                 System.out.println(e);
                 
             }
+
+            tickTockCount++;
         }
     
         return num;

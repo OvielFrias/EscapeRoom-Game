@@ -10,7 +10,6 @@ import javafx.scene.Node;
 
 public class Wall {
     private String imagePath;
-    private String wallName;
     private int height;
     private int width;
     private Wall next;
@@ -27,7 +26,7 @@ public class Wall {
     public Wall()
     {
         this.imagePath = "Placeholder";
-        this.wallName = "";
+       // this.wallName = "";
         this.height = 480;
         this.width = 720;
 
@@ -89,8 +88,6 @@ public class Wall {
 
         this.doorButton.setVisible(hasDoor);  
 
-        this.wallName = name;
-
         itemProvider = new ItemProvider();
         this.gridPane = itemProvider.addButtonSet(name);
         this.hasItems = itemProvider.hasItems();
@@ -150,10 +147,6 @@ public class Wall {
         return this.width;
     }
 
-    public String getWallName()
-    {
-        return this.wallName;
-    }
 
     public Wall getNext()
     {
@@ -182,10 +175,6 @@ public class Wall {
         this.width = newWidth;
     }
 
-    public void setWallName(String newWallName)
-    {
-        this.wallName = newWallName;
-    }
 
     public void setNext(Wall nextWall)
     {

@@ -1,14 +1,17 @@
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.control.TextArea;
 
 public class Inventory {
     private List<Item> items;  // List to hold items
     private int capacity;       // Maximum number of items
     public Object item;
+    private TextArea infoBox;
 
-    public Inventory(int capacity) {
+    public Inventory(int capacity, TextArea infoBox) {
         this.capacity = capacity;
         this.items = new ArrayList<>(capacity);  // Initialize the list with the specified capacity
+        this.infoBox = infoBox;
     }
 
     // Method to add an item to the inventory
@@ -18,14 +21,16 @@ public class Inventory {
             for (Item existingItem : items) {
                 if (existingItem.getName().equals(item.getName())) {
                     existingItem.setQuantity(existingItem.getQuantity() + item.getQuantity());
+                    infoBox.appendText(item.getName() + " quantity updated to " + existingItem.getQuantity() + ".\n");
                     return true;  // Item already exists, updated quantity
                 }
             }
             // If the item does not exist, add it to the inventory
             items.add(item);
+            infoBox.appendText(item.getName() + " added to inventory.\n");
             return true;
         } else {
-            System.out.println("Inventory is full! Cannot add " + item.getName());
+            infoBox.appendText("Inventory is full! Cannot add " + item.getName() + ".\n");
             return false;  // Inventory full
         }
     }
@@ -39,25 +44,26 @@ public class Inventory {
                     if (item.getQuantity() == 0) {
                         items.remove(item);  // Remove item if quantity is zero
                     }
+                    infoBox.appendText(quantity + " " + itemName + " removed from inventory.\n");
                     return true;  // Successfully removed item
                 } else {
-                    System.out.println("Not enough quantity of " + itemName + " to remove.");
+                    infoBox.appendText("Not enough quantity of " + itemName + " to remove.\n");
                     return false;  // Not enough quantity
                 }
             }
         }
-        System.out.println(itemName + " not found in inventory.");
+        infoBox.appendText(itemName + " not found in inventory.\n");
         return false;  // Item not found
     }
 
     // Method to display all items in the inventory
     public void displayItems() {
         if (items.isEmpty()) {
-            System.out.println("Your inventory is empty.");
+            infoBox.appendText("Your inventory is empty.\n");
         } else {
-            System.out.println("Inventory:");
+            infoBox.appendText("Inventory:\n");
             for (Item item : items) {
-                System.out.println(item);
+                infoBox.appendText(item.getName() + " - Quantity: " + item.getQuantity() + "\n");
             }
         }
     }

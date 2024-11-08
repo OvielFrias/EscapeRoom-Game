@@ -1,35 +1,30 @@
 import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;
 
 public class Room {
-
-    public interface RoomActionCallback {
-        void onKeyCollected(String message);
-        //void onInventoryUpdated(Inventory inventory);
-    }    
     // A room has 4 walls
     private Wall wall1;
     private Wall wall2;
     private Wall wall3;
     private Wall wall4;
 
-    private Inventory inventory;  
-    private KeyProvider keyProvider; 
+    private Inventory inventory;
+    private KeyProvider keyProvider;
     private InventoryDisplay inventoryDisplay;
-    
-    private RoomActionCallback callback;
 
     // Used to keep track of the current wall
     private Wall current;
 
-    // Constructor (roomNumber and taskName are now passed)
-    public Room(int roomNumber, String taskName, RoomActionCallback callback) {
-        this.callback = callback;
+    // TextArea to display information
+    private TextArea infoBox;
 
-        // Initialize the inventory with a capacity of 10
-        inventory = new Inventory(10);
-        this.inventoryDisplay = new InventoryDisplay(inventory);
-
-        // Initialize the key provider
+    // Constructor (roomNumber, taskName, infoBox, and inventoryDisplay are now passed)
+    public Room(int roomNumber, String taskName, TextArea infoBox, Inventory inventory, InventoryDisplay inventoryDisplay) {
+        this.infoBox = infoBox;
+        this.inventory = inventory; 
+        this.inventoryDisplay = inventoryDisplay;
+    
+        // Initialize other components, such as KeyProvider, walls, etc.
         keyProvider = new KeyProvider();
 
         // Initialize walls with wall1 having the key
@@ -59,15 +54,11 @@ public class Room {
             "resources/Rooms/" + roomNumber + "/wall4.jpg"
         );
 
-        // Set up key interaction for the wall based on the taskName
-        setupKeyInteraction(wall1, taskName); 
+        // Set up key and other interactions
+        setupKeyInteraction(wall1, taskName);
         setupDoorInteraction(wall1);
         setupHammerInteraction(wall3);
         setupPlanksInteraction(wall2);
-    }
-
-    public Room(int level, String taskName, Object object) {
-        //TODO Auto-generated constructor stub
     }
 
     // Getter for the current wall
@@ -114,42 +105,44 @@ public class Room {
 
     // Set up the key interaction for a specific wall and task
     private void setupKeyInteraction(Wall wall, String task) {
-        // Add key button interaction
         wall.getKeyButton().setOnAction(e -> {
             if (wall.hasKey()) {
-                // Get the key color from the KeyProvider
+                // Get the key color and image path from the KeyProvider
                 String keyColor = keyProvider.getKey(task);
+                String keyImagePath = keyProvider.getKeyImagePath(keyColor);
+                
+                if (keyColor != null && keyImagePath != null) {
+                    // Create the item with both color and image
+                    Item key = new Item(keyColor + " Key", ItemType.KEY, 1, keyImagePath);
+                    inventory.addItem(key);
     
-                // Add the key to the inventory
-                Item key = new Item(keyColor, ItemType.KEY, 1);
-                inventory.addItem(key);
+                    // Update the inventory display
+                    if (inventoryDisplay != null) {
+                        inventoryDisplay.updateInventory(inventory);
+                    } else {
+                        System.out.println("Error: inventoryDisplay is null");
+                    }
     
-                // Mark the wall as no longer having the key
-                wall.setKey(false);
+                    // Update infoBox with a message
+                    infoBox.appendText("You completed " + task + " and got a " + keyColor + " key!\n");
     
-                // Hide the key button after the key is taken
-                wall.getKeyButton().setVisible(false);
-    
-                // Move the task completion message here
-                if (callback != null) {
-                    callback.onKeyCollected("You completed " + task + " and got a " + keyColor + " key!");
+                    // Mark the wall as no longer having the key
+                    wall.setKey(false);
+                    wall.getKeyButton().setVisible(false);
+                } else {
+                    infoBox.appendText("Error: Could not retrieve key image.\n");
                 }
-                inventoryDisplay.updateInventory(inventory);
             }
         });
-    }    
+    }
+       
 
     // Set up the Door interaction for a specific wall
     private void setupDoorInteraction(Wall wall) {
         wall.getDoorButton().setOnAction(e -> {
             if (wall.hasDoor()) {
-    
-                // Hide the key button after the key is taken
-                 //wall.getDoorButton().setVisible(true);
-
-    
-                // Move the task completion message here
-                System.out.println("You Opened the door");
+                // Update infoBox with a message
+                infoBox.appendText("You opened the door.\n");
             }
         });
     }
@@ -157,11 +150,21 @@ public class Room {
     // Set up the Hammer interaction for a specific wall
     private void setupHammerInteraction(Wall wall) {
         Button hammerButton = wall.getItemProvider().getHammerButton();
-        wall.getItemProvider().getHammerButton().setOnAction(e -> {
+        hammerButton.setOnAction(e -> {
             if (wall.getItemProvider().hasItems()) {
                 inventory.addItem(wall.getItemProvider().getHammer());
-                inventoryDisplay.updateInventory(inventory);
+                
+                // Update the inventory display
+                if (inventoryDisplay != null) {
+                    inventoryDisplay.updateInventory(inventory);
+                } else {
+                    System.out.println("Error: inventoryDisplay is null");
+                }
+                
                 hammerButton.setVisible(false);
+
+                // Update infoBox with a message
+                infoBox.appendText("You collected a hammer.\n");
             }
         });
     }
@@ -169,15 +172,22 @@ public class Room {
     // Set up the Planks interaction for a specific wall
     private void setupPlanksInteraction(Wall wall) {
         Button planksButton = wall.getItemProvider().getPlanksButton();
-        wall.getItemProvider().getPlanksButton().setOnAction(e -> {
+        planksButton.setOnAction(e -> {
             if (wall.getItemProvider().hasItems()) {
                 inventory.addItem(wall.getItemProvider().getPlanks());
-                inventoryDisplay.updateInventory(inventory);
+
+                // Update the inventory display
+                if (inventoryDisplay != null) {
+                    inventoryDisplay.updateInventory(inventory);
+                } else {
+                    System.out.println("Error: inventoryDisplay is null");
+                }
+                
                 planksButton.setVisible(false);
+
+                // Update infoBox with a message
+                infoBox.appendText("You collected planks.\n");
             }
         });
     }
-
-
 } // end of class
-

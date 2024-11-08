@@ -25,8 +25,25 @@ public class KeyProvider {
                 return null; 
         }
 
-        // Return the key color without printing anything
         return keyColor;
     }
-} // end of class
 
+    public String getKeyImagePath(String keyColor) {
+        // Map each color to an image path
+        switch (keyColor) {
+            case "Blue":
+                return "/resources/Items/key.png";
+            case "Red":
+                return "/resources/Items/key.png";
+            case "Amber":
+                return "/resources/Items/key.png";
+            case "Violet":
+                return "/resources/Items/key.png";
+            case "Emerald":
+                return "/resources/Items/key.png";
+            default:
+                System.out.println("Key color not recognized.");
+                return null;
+        }
+    }
+}

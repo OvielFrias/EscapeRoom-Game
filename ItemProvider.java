@@ -30,13 +30,13 @@ public class ItemProvider {
                 exists = true;
                 planksButton = new Button("planks");
                 gridPane.add(planksButton, 10, 50);
-                planks = new Item("Planks", ItemType.GENERIC_ITEM, 2);
+                planks = new Item("Planks", ItemType.GENERIC_ITEM, 2, "/resources/Items/lumber.png");
                 break;
             case "wall3":
                 exists = true;
                 hammerButton = new Button("hammer");
                 gridPane.add(hammerButton, 50, 50);
-                hammer = new Item("Hammer", ItemType.TOOL, 1);
+                hammer = new Item("Hammer", ItemType.TOOL, 1, "/resources/Items/hammer.png");
                 break;
             case "wall4":
                 exists = false;

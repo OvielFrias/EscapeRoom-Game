@@ -65,7 +65,7 @@ public class Level {
         clockLabel.setFont(new Font("Arial",24));
         TimeCounter timerTask = new TimeCounter(true,100);
         timerTask.setupTickTock();
-        clockLabel.textProperty().bind(Bindings.convert(timerTask.messageProperty()));
+        clockLabel.textProperty().bind( Bindings.convert(timerTask.messageProperty()));
         clockLabel.setPrefWidth(800);
         clockLabel.setPrefHeight(40);
 

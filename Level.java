@@ -161,10 +161,13 @@ public class Level {
         // Key Button positioning and styling
         ImageView imageView = room.getCurrent().createImageView(); 
         Button keyButton = room.getCurrent().getKeyButton(); 
+        Image key1Image = new Image(getClass().getResourceAsStream("resources/Items/key1.png"));
+        ImageView key1ImageView = new ImageView(key1Image);
+        keyButton.setGraphic(key1ImageView);
         keyButton.setLayoutX(350);  
         keyButton.setLayoutY(430);  
         keyButton.setVisible(room.getCurrent().hasKey());  
-        keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
+        keyButton.setStyle("-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;");
 
         // Add content to a pane and attach it to the root
         Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);

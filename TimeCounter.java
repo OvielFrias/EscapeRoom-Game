@@ -1,18 +1,18 @@
 import javafx.concurrent.Task;
-import javafx.application.Platform;
+// import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
-import java.io.FileNotFoundException;
+// import java.io.FileNotFoundException;
 
 
 public class TimeCounter extends Task<Integer>
 {
 
 
-    private long startTime;
-    private long endTime;
-    private long currentTime;
+    // private long startTime;
+    // private long endTime;
+    // private long currentTime;
     private final int timeLimit;
     private int count; 
     private int remainingTime;

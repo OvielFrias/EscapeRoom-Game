@@ -4,7 +4,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
-import javafx.scene.Node;
+// import javafx.scene.Node;
 
 
 
@@ -21,7 +21,6 @@ public class Wall {
     private Button doorButton;
     private ItemProvider itemProvider;
     private GridPane gridPane;
-    private boolean hasItems;
 
     public Wall()
     {
@@ -90,7 +89,6 @@ public class Wall {
 
         itemProvider = new ItemProvider();
         this.gridPane = itemProvider.addButtonSet(name);
-        this.hasItems = itemProvider.hasItems();
 
     }
 

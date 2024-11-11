@@ -10,13 +10,20 @@
         <mkdir dir="bin" />
     </target>
 
+    <!-- Copies the resources directory to bin -->
+    <target name="copy-resources" depends="init">
+        <copy todir="bin/resources">
+            <fileset dir="resources" />
+        </copy>
+    </target>
+
     <!-- Compile Target -->
-    <target name="compile" depends="clean,init">
+    <target name="compile" depends="clean, init, copy-resources">
         <javac includeantruntime="false" srcdir="." destdir="bin" debug="true">
             <compilerarg value="--module-path"/>
             <compilerarg value="javafx-sdk-21.0.4/lib"/>
-            <compilerarg value="--add-modules"/>
-            <compilerarg value="javafx.controls,javafx.fxml,javafx.media"/>
+            <compilerarg value="--add-modules" />
+            <compilerarg value="javafx.controls,javafx.fxml,javafx.media" />
         </javac>
     </target>
 
@@ -25,8 +32,11 @@
         <java fork="true" classname="EscapeRoomJFX" classpath="bin">
             <jvmarg value="--module-path"/>
             <jvmarg value="javafx-sdk-21.0.4/lib"/>
-            <jvmarg value="--add-modules"/>
-            <jvmarg value="javafx.controls,javafx.fxml,javafx.media"/>
+            <jvmarg value="--add-modules" />
+            <jvmarg value="javafx.controls,javafx.fxml,javafx.media" />
+            <classpath>
+                <pathelement path="bin" />
+            </classpath>
         </java>
     </target>
 

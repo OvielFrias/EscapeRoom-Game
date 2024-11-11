@@ -1,4 +1,3 @@
-import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 
 public class Room {
@@ -100,76 +99,31 @@ public class Room {
         return this.inventory;
     }
 
+    public TextArea getInfoBox() {
+        return this.infoBox;
+    }
+
     // public InventoryDisplay getInventoryDisplay() {
     //     return this.inventoryDisplay;
     // }
 
     // Set up the key interaction for a specific wall and task
     private void setupKeyInteraction(Wall wall, String task) {
-        wall.getKeyButton().setOnAction(e -> {
-            if (wall.hasKey()) {
-                // Get the key color and image path from the KeyProvider
-                String keyColor = keyProvider.getKey(task);
-                String keyImagePath = keyProvider.getKeyImagePath(keyColor);
-                
-                if (keyColor != null && keyImagePath != null) {
-                    // Create the item with both color and image
-                    Item key = new Item(keyColor + " Key", ItemType.KEY, 1, keyImagePath);
-                    inventory.addItem(key);
-                    // inventory.refreshDisplay();
-    
-                    // Update infoBox with a message
-                    infoBox.appendText("You completed " + task + " and got a " + keyColor + " key!\n");
-    
-                    // Mark the wall as no longer having the key
-                    wall.setKey(false);
-                    wall.getKeyButton().setVisible(false);
-                } else {
-                    infoBox.appendText("Error: Could not retrieve key image.\n");
-                }
-            }
-        });
+        wall.getKeyButton().setOnAction(ActionHandler.keyInteraction(wall, task, keyProvider, inventory, infoBox));
     }
-       
 
     // Set up the Door interaction for a specific wall
     private void setupDoorInteraction(Wall wall) {
-        wall.getDoorButton().setOnAction(e -> {
-            if (wall.hasDoor()) {
-                // Update infoBox with a message
-                infoBox.appendText("You opened the door.\n");
-            }
-        });
+        wall.getDoorButton().setOnAction(ActionHandler.doorInteraction(wall, infoBox));
     }
     
     // Set up the Hammer interaction for a specific wall
     private void setupHammerInteraction(Wall wall) {
-        Button hammerButton = wall.getItemProvider().getHammerButton();
-        hammerButton.setOnAction(e -> {
-            if (wall.getItemProvider().hasItems()) {
-                inventory.addItem(wall.getItemProvider().getHammer());
-                // inventory.refreshDisplay();
-                hammerButton.setVisible(false);
-
-                // Update infoBox with a message
-                infoBox.appendText("You collected a hammer.\n");
-            }
-        });
+        wall.getItemProvider().getHammerButton().setOnAction(ActionHandler.hammerInteraction(wall, inventory, infoBox));
     }
 
     // Set up the Planks interaction for a specific wall
     private void setupPlanksInteraction(Wall wall) {
-        Button planksButton = wall.getItemProvider().getPlanksButton();
-        planksButton.setOnAction(e -> {
-            if (wall.getItemProvider().hasItems()) {
-                inventory.addItem(wall.getItemProvider().getPlanks());
-                // inventory.refreshDisplay();
-                
-                planksButton.setVisible(false);
-
-                // Update infoBox with a message
-                infoBox.appendText("You collected planks.\n");
-            }
-        });
+        wall.getItemProvider().getPlanksButton().setOnAction(ActionHandler.planksInteraction(wall, inventory, infoBox));
     }
 } // end of class

@@ -9,14 +9,14 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
+// import java.io.FileReader;
 
 import javafx.beans.binding.Bindings;
-import javafx.concurrent.Task;
+// import javafx.concurrent.Task;
 import javafx.scene.text.Font;
 
-import java.util.Timer;
-import java.util.TimerTask;
+// import java.util.Timer;
+// import java.util.TimerTask;
 
 
 
@@ -144,9 +144,7 @@ public class Level {
             case 1:
                 nextLevelButton.setVisible(false);
                 doorButton.setVisible(room.getCurrent().hasDoor());  
-                doorButton.setOnAction(value -> {
-                    nextLevelButton.fire();
-                });
+                doorButton.setOnAction(_ -> { nextLevelButton.fire(); });
                 break;
             case 2:
                 break;
@@ -175,56 +173,22 @@ public class Level {
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
 
-        // Button actions
-        moveRightButton.setOnAction(value -> {
-            room.moveRight();
-            try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
-                AnchorPane.setLeftAnchor(pane1, 0.0);
-                AnchorPane.setRightAnchor(pane1, 270.0);  
-                root.getChildren().add(pane1);
-            } catch (FileNotFoundException e) {
-                infoBox.appendText("File not found.\n");  
-            }
-        });
 
-        moveLeftButton.setOnAction(value -> {
-            room.moveLeft();
-            try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
-                AnchorPane.setLeftAnchor(pane2, 0.0);
-                AnchorPane.setRightAnchor(pane2, 270.0);  
-                root.getChildren().add(pane2);
-            } catch (FileNotFoundException e) {
-                infoBox.appendText("File not found.\n");  
-            }
-        });
+        moveRightButton.setOnAction(ActionHandler.moveRightInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
 
-        quitButton.setOnAction(value -> {
+        moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
+
+
+        quitButton.setOnAction(_ -> {
             infoBox.appendText("Game quit.\n");  
             Platform.exit();  
         });
 
         // Check if the player has the correct key and set up moving to next level
-        nextLevelButton.setOnAction(value -> {
-            String requiredKey = room.getKeyProvider().getKey(taskName) + " Key";
-            boolean hasKey = room.getInventory().getItems().stream()
-                    .anyMatch(item -> item.getName().equals(requiredKey));
-        
-            if (hasKey) {
-                infoBox.appendText("Correct key: " + requiredKey + "\n"); 
-                try {
-                    Level nextLevel = new Level(stage, level + 1);
-                    stage.getScene().setRoot(nextLevel.getLevel());
-                } catch (FileNotFoundException e) {
-                    infoBox.appendText("FILE NOT FOUND at Level.java nextLevelButton\n");
-                }
-            } else {
-                infoBox.appendText("You need a " + requiredKey + " key to proceed.\n");
-            }
-        });
+        nextLevelButton.setOnAction(ActionHandler.nextLevelInteraction(room, taskName, infoBox, stage, level));
 
-        winButton.setOnAction(value -> {
+
+        winButton.setOnAction(_ -> {
             winButton.setVisible(false);
             quitButton.setVisible(true);
             nextLevelButton.setVisible(true);

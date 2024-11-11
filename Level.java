@@ -3,6 +3,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea; 
 import javafx.scene.control.Label; 
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -26,7 +27,8 @@ public class Level {
     private final AnchorPane root;  
     private final TextArea infoBox;  
     private Room room; 
-    private InventoryDisplay inventoryDisplay;
+    // private InventoryDisplay inventoryDisplay;
+    private InventoryDisplay inventory;
 
     public Level(Stage stage, int level) throws FileNotFoundException {
         root = new AnchorPane();
@@ -49,14 +51,21 @@ public class Level {
 
 
         // Create the InventoryDisplay
-        Inventory inventory = new Inventory(10, infoBox);
-        inventoryDisplay = new InventoryDisplay(inventory);
-        AnchorPane.setRightAnchor(inventoryDisplay.getInventoryBox(), 50.0);
-        AnchorPane.setTopAnchor(inventoryDisplay.getInventoryBox(), 20.0); 
-        root.getChildren().add(inventoryDisplay.getInventoryBox());
+        inventory = new InventoryDisplay(10, infoBox);
+        AnchorPane.setRightAnchor(inventory.getInventoryBox(), 50.0);
+        AnchorPane.setTopAnchor(inventory.getInventoryBox(), 20.0); 
+        root.getChildren().add(inventory.getInventoryBox());
+
+
+        // // Create the InventoryDisplay
+        // Inventory inventory = new Inventory(10, infoBox);
+        // inventoryDisplay = new InventoryDisplay(inventory);
+        // AnchorPane.setRightAnchor(inventoryDisplay.getInventoryBox(), 50.0);
+        // AnchorPane.setTopAnchor(inventoryDisplay.getInventoryBox(), 20.0); 
+        // root.getChildren().add(inventoryDisplay.getInventoryBox());
 
         // Initialize the Room instance
-        room = new Room(level, "Task" + level, infoBox, inventory, inventoryDisplay);
+        room = new Room(level, taskName, infoBox, inventory);
 
         // Set up the clock
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
@@ -155,8 +164,13 @@ public class Level {
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
 
+        GridPane gridPane = room.getCurrent().getItemProvider().getGridPane();
+        gridPane.setVisible(room.getCurrent().getItemProvider().hasItems());
+
+
+
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, gridPane);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
@@ -165,7 +179,7 @@ public class Level {
         moveRightButton.setOnAction(value -> {
             room.moveRight();
             try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
+                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -177,7 +191,7 @@ public class Level {
         moveLeftButton.setOnAction(value -> {
             room.moveLeft();
             try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
+                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);

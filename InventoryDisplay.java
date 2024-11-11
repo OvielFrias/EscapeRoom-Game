@@ -1,17 +1,17 @@
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 
-public class InventoryDisplay {
-    private Inventory inventory;
+public class InventoryDisplay extends Inventory {
     private VBox inventoryBox;
     private Label title;
     private VBox itemsBox; // Separate VBox for items
 
-    public InventoryDisplay(Inventory inventory) {
-        this.inventory = inventory;
+    public InventoryDisplay(int capacity, TextArea infoBox) {
+        super(capacity, infoBox);
 
         // Main container with title and items
         this.inventoryBox = new VBox(5);
@@ -33,30 +33,38 @@ public class InventoryDisplay {
         return inventoryBox;
     }
 
-    public void updateInventory(Inventory inventory) {
-        this.inventory = inventory;
-        refreshDisplay();
+     public void updateInventory(Inventory inventory) {
+         refreshDisplay();
+     }
+
+    @Override
+    public boolean addItem(Item item) {
+        boolean added = super.addItem(item);
+            if (added) 
+                refreshDisplay();
+        return added;
     }
+
 
     private void refreshDisplay() {
-        // Clear existing items in itemsBox
-        this.itemsBox.getChildren().clear();
+         // Clear existing items in itemsBox
+         this.itemsBox.getChildren().clear();
 
-        // Add each item with an image and label
-        for (Item item : this.inventory.getItems()) {
-            HBox itemBox = new HBox(10); // Container for item image and label
+         // Add each item with an image and label
+         for (Item item : getItems()) {
+             HBox itemBox = new HBox(10); // Container for item image and label
 
-            // Create ImageView for the sprite and set size
-            ImageView itemImageView = new ImageView(item.getSprite());
-            itemImageView.setFitWidth(20); // Set sprite width
-            itemImageView.setFitHeight(20); // Set sprite height
+             // Create ImageView for the sprite and set size
+             ImageView itemImageView = new ImageView(item.getSprite());
+             itemImageView.setFitWidth(20); // Set sprite width
+             itemImageView.setFitHeight(20); // Set sprite height
 
-            // Create label for the item name and quantity
-            Label itemLabel = new Label(item.getName() + " - Quantity: " + item.getQuantity());
+             // Create label for the item name and quantity
+             Label itemLabel = new Label(item.getName() + " - Quantity: " + item.getQuantity());
 
-            // Add the image and label to the itemBox
-            itemBox.getChildren().addAll(itemImageView, itemLabel);
-            this.itemsBox.getChildren().add(itemBox);
-        }
-    }
+             // Add the image and label to the itemBox
+             itemBox.getChildren().addAll(itemImageView, itemLabel);
+             this.itemsBox.getChildren().add(itemBox);
+         }
+     }
 }

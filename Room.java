@@ -8,9 +8,8 @@ public class Room {
     private Wall wall3;
     private Wall wall4;
 
-    private Inventory inventory;
     private KeyProvider keyProvider;
-    private InventoryDisplay inventoryDisplay;
+    private InventoryDisplay inventory;
 
     // Used to keep track of the current wall
     private Wall current;
@@ -19,10 +18,12 @@ public class Room {
     private TextArea infoBox;
 
     // Constructor (roomNumber, taskName, infoBox, and inventoryDisplay are now passed)
-    public Room(int roomNumber, String taskName, TextArea infoBox, Inventory inventory, InventoryDisplay inventoryDisplay) {
+    public Room(int roomNumber, String taskName, TextArea infoBox, InventoryDisplay inventory) {
         this.infoBox = infoBox;
         this.inventory = inventory; 
-        this.inventoryDisplay = inventoryDisplay;
+        // this.inventoryDisplay = inventoryDisplay;
+        // this.testInventory = testInventory;
+    
     
         // Initialize other components, such as KeyProvider, walls, etc.
         keyProvider = new KeyProvider();
@@ -95,13 +96,13 @@ public class Room {
     }
 
     // Getter for Inventory
-    public Inventory getInventory() {
+    public InventoryDisplay getInventory() {
         return this.inventory;
     }
 
-    public InventoryDisplay getInventoryDisplay() {
-        return this.inventoryDisplay;
-    }
+    // public InventoryDisplay getInventoryDisplay() {
+    //     return this.inventoryDisplay;
+    // }
 
     // Set up the key interaction for a specific wall and task
     private void setupKeyInteraction(Wall wall, String task) {
@@ -115,13 +116,7 @@ public class Room {
                     // Create the item with both color and image
                     Item key = new Item(keyColor + " Key", ItemType.KEY, 1, keyImagePath);
                     inventory.addItem(key);
-    
-                    // Update the inventory display
-                    if (inventoryDisplay != null) {
-                        inventoryDisplay.updateInventory(inventory);
-                    } else {
-                        System.out.println("Error: inventoryDisplay is null");
-                    }
+                    // inventory.refreshDisplay();
     
                     // Update infoBox with a message
                     infoBox.appendText("You completed " + task + " and got a " + keyColor + " key!\n");
@@ -153,14 +148,7 @@ public class Room {
         hammerButton.setOnAction(e -> {
             if (wall.getItemProvider().hasItems()) {
                 inventory.addItem(wall.getItemProvider().getHammer());
-                
-                // Update the inventory display
-                if (inventoryDisplay != null) {
-                    inventoryDisplay.updateInventory(inventory);
-                } else {
-                    System.out.println("Error: inventoryDisplay is null");
-                }
-                
+                // inventory.refreshDisplay();
                 hammerButton.setVisible(false);
 
                 // Update infoBox with a message
@@ -175,13 +163,7 @@ public class Room {
         planksButton.setOnAction(e -> {
             if (wall.getItemProvider().hasItems()) {
                 inventory.addItem(wall.getItemProvider().getPlanks());
-
-                // Update the inventory display
-                if (inventoryDisplay != null) {
-                    inventoryDisplay.updateInventory(inventory);
-                } else {
-                    System.out.println("Error: inventoryDisplay is null");
-                }
+                // inventory.refreshDisplay();
                 
                 planksButton.setVisible(false);
 

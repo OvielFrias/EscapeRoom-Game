@@ -6,6 +6,7 @@ public class Room {
     private Wall wall2;
     private Wall wall3;
     private Wall wall4;
+    private Wall wallS;
 
     private KeyProvider keyProvider;
     private InventoryDisplay inventory;
@@ -32,6 +33,7 @@ public class Room {
         this.wall2 = new Wall("wall2", false, false);
         this.wall3 = new Wall("wall3", false, false);
         this.wall4 = new Wall("wall4", false, false);
+        this.wallS = new Wall("wallS", false, true);
 
         // Set the current starting wall to wall1
         this.current = this.wall1;
@@ -54,6 +56,8 @@ public class Room {
             "resources/Rooms/" + roomNumber + "/wall4.jpg"
         );
 
+        wallS.setImagePath("resources/Rooms/" + roomNumber + "/wallS.jpg");
+
         // Set up key and other interactions
         setupKeyInteraction(wall1, taskName);
         setupDoorInteraction(wall1);
@@ -74,6 +78,12 @@ public class Room {
     // Move to the left wall (previous)
     public void moveLeft() {
         current = current.getPrev();
+    }
+
+    public void moveSpecialWall() {
+        current.setNext(wallS);
+        current.getNext();
+
     }
 
     // Getter for the current wall's image path
@@ -126,4 +136,5 @@ public class Room {
     private void setupPlanksInteraction(Wall wall) {
         wall.getItemProvider().getPlanksButton().setOnAction(ActionHandler.planksInteraction(wall, inventory, infoBox));
     }
+
 } // end of class

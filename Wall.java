@@ -21,6 +21,7 @@ public class Wall {
     private Button doorButton;
     private ItemProvider itemProvider;
     private GridPane gridPane;
+ 
 
     public Wall()
     {

@@ -178,6 +178,8 @@ public class Level {
 
         moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
 
+        Button stairs = room.getCurrent().getItemProvider().getStairButton();
+        stairs.setOnAction(ActionHandler.stairsInteraction(room, root, pane));
 
         quitButton.setOnAction(_ -> {
             infoBox.appendText("Game quit.\n");  

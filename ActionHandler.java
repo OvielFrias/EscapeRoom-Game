@@ -1,9 +1,13 @@
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -114,6 +118,32 @@ public class ActionHandler {
             } else {
                 infoBox.appendText("You need a " + requiredKey + " key to proceed.\n");
             }
+        };
+    }
+
+
+    public static EventHandler<ActionEvent> stairsInteraction (Room room, AnchorPane root, Pane pane) {
+        return _ -> {
+            Pane pane1 = new Pane();
+            ImageView imageView = new ImageView();
+            try{
+            FileInputStream imageInputStream = new FileInputStream("resources/Rooms/1/wallS.jpg");
+            Image image = new Image(imageInputStream);
+            imageView = new ImageView(image);
+            }catch(FileNotFoundException e){
+            System.out.println("FILE NOT FOUND at WALL");
+            }
+            Button back = new Button("back");
+            back.setOnAction(_ -> {
+                AnchorPane.setLeftAnchor(pane, 0.0);  
+                AnchorPane.setRightAnchor(pane, 270.0);
+                root.getChildren().remove(pane1);
+                root.getChildren().add(pane);
+            });
+            pane1.getChildren().addAll(imageView, back);
+            AnchorPane.setLeftAnchor(pane1, 0.0);  
+            AnchorPane.setRightAnchor(pane1, 270.0);
+            root.getChildren().add(pane1);
         };
     }
 

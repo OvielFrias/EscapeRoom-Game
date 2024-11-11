@@ -7,6 +7,7 @@ public class ItemProvider {
 
     private Button hammerButton;
     private Button planksButton;
+    private Button stairsButton;
     private Item hammer;
     private Item planks;
     private GridPane gridPane;
@@ -24,7 +25,9 @@ public class ItemProvider {
 
         switch (task) {
             case "wall1":
-                exists = false;
+                exists = true;
+                stairsButton = new Button("Stairs");
+                gridPane.add(stairsButton, 20, 50);
                 break;
             case "wall2":   
                 exists = true;
@@ -69,5 +72,9 @@ public class ItemProvider {
 
     public Item getPlanks() {
         return planks;
+    }
+
+    public Button getStairButton() {
+        return this.stairsButton;
     }
 }

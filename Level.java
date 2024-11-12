@@ -18,7 +18,8 @@ import javafx.scene.text.Font;
 // import java.util.Timer;
 // import java.util.TimerTask;
 
-
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
 
 
 
@@ -31,6 +32,7 @@ public class Level {
     private InventoryDisplay inventory;
 
     public Level(Stage stage, int level) throws FileNotFoundException {
+        //getStylesheets().add(getClass().getResource("resources/CSS/level.css").toExternalForm());
         root = new AnchorPane();
 
         // Initialize the TextArea for displaying messages
@@ -71,7 +73,8 @@ public class Level {
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
         clockLabel.setFont(new Font("Arial",24));
         TimeCounter timerTask = new TimeCounter(true,100);
-        clockLabel.textProperty().bind(Bindings.convert(timerTask.messageProperty()));
+        timerTask.setupTickTock();
+        clockLabel.textProperty().bind( Bindings.convert(timerTask.messageProperty()));
         clockLabel.setPrefWidth(800);
         clockLabel.setPrefHeight(40);
 
@@ -111,12 +114,20 @@ public class Level {
         }
 
         // Button declarations
-        Button moveRightButton = new Button("Move right");
+        Button moveRightButton = new Button();
+        Image rightImage = new Image(getClass().getResourceAsStream("resources/Navigation/rightArrowSprite.png"));
+        ImageView rightImageView = new ImageView(rightImage);
+        moveRightButton.setGraphic(rightImageView);
+        moveRightButton.setBackground(null);
         moveRightButton.setLayoutX(650);  
         moveRightButton.setLayoutY(200);
         moveRightButton.setVisible(true);
 
-        Button moveLeftButton = new Button("Move left");
+        Button moveLeftButton = new Button();
+        Image leftImage = new Image(getClass().getResourceAsStream("resources/Navigation/leftArrowSprite.png"));
+        ImageView leftImageView = new ImageView(leftImage);
+        moveLeftButton.setGraphic(leftImageView);
+        moveLeftButton.setBackground(null);
         moveLeftButton.setLayoutX(10);  
         moveLeftButton.setLayoutY(200);
         moveLeftButton.setVisible(true);
@@ -157,10 +168,13 @@ public class Level {
         // Key Button positioning and styling
         ImageView imageView = room.getCurrent().createImageView(); 
         Button keyButton = room.getCurrent().getKeyButton(); 
+        Image key1Image = new Image(getClass().getResourceAsStream("resources/Items/key1.png"));
+        ImageView key1ImageView = new ImageView(key1Image);
+        keyButton.setGraphic(key1ImageView);
         keyButton.setLayoutX(350);  
         keyButton.setLayoutY(430);  
         keyButton.setVisible(room.getCurrent().hasKey());  
-        keyButton.setStyle("-fx-background-color: gold; -fx-font-size: 16px; -fx-text-fill: black;");
+        keyButton.setStyle("-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;");
 
         GridPane gridPane = room.getCurrent().getItemProvider().getGridPane();
         gridPane.setVisible(room.getCurrent().getItemProvider().hasItems());

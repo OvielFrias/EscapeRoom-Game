@@ -28,7 +28,6 @@ public class Level {
     private final AnchorPane root;  
     private final TextArea infoBox;  
     private Room room; 
-    // private InventoryDisplay inventoryDisplay;
     private InventoryDisplay inventory;
 
     public Level(Stage stage, int level) throws FileNotFoundException {
@@ -87,6 +86,7 @@ public class Level {
         remainingTimeLabel.setFont(new Font("Arial",24));
         TimeCounter remainingTimeTask = new TimeCounter(false,100);
         remainingTimeTask.setupTickTock();
+        remainingTimeTask.muteClock();
         remainingTimeLabel.textProperty().bind(Bindings.convert(remainingTimeTask.messageProperty()));
         remainingTimeLabel.setPrefWidth(800);
         remainingTimeLabel.setPrefHeight(100);

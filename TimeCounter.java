@@ -62,6 +62,13 @@ public class TimeCounter extends Task<Integer>
         }
     }
     
+
+    public void muteClock() {
+        this.TickMp.setMute(true);
+        this.TockMp.setMute(true);
+    }
+
+
     @Override 
     protected Integer call()
     {   

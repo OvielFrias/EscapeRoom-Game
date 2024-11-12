@@ -24,6 +24,11 @@ public class ItemProvider {
             case "wall1":
                 exists = true;
                 stairsButton = new Button("Stairs");
+                stairsButton.setLayoutX(500);  
+                stairsButton.setLayoutY(250);  
+                stairsButton.setScaleX(5);
+                stairsButton.setScaleY(10); 
+                stairsButton.setOpacity(0);
                 group.getChildren().add(stairsButton);
                 break;
             case "wall2":   

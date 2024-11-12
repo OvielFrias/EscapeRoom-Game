@@ -132,6 +132,9 @@ public class ActionHandler {
 
             VBox vbox = new VBox(10);
             Button back = new Button("back");
+            back.setLayoutX(338);  
+            back.setLayoutY(440);
+            
             back.setOnAction(_ -> {
                 AnchorPane.setLeftAnchor(pane, 0.0);  
                 AnchorPane.setRightAnchor(pane, 270.0);
@@ -140,9 +143,25 @@ public class ActionHandler {
             });
 
             Button door = new Button("door");
+            door.setLayoutX(338);  
+            door.setLayoutY(50);
+            door.setScaleX(1);
+            door.setScaleY(2.8); 
+            door.setOpacity(0);
+            if (signal==0) {
+                door.setVisible(false);
+                infoBox.appendText("You cannot make it to the door.\n");
+            }
+
             door.setOnAction(nextLevelInteraction(room, taskName, infoBox, stage, level));
 
             Button fixStair = new Button("statis");
+            fixStair.setLayoutX(338);  
+            fixStair.setLayoutY(287);  
+            fixStair.setScaleX(3.8);
+            fixStair.setScaleY(4); 
+            fixStair.setOpacity(0);
+
             fixStair.setOnAction(_ -> {
                 if (inventory.itemExists("Hammer") && inventory.itemExists("Planks")) {
                     infoBox.appendText("you have the item\n");
@@ -152,9 +171,16 @@ public class ActionHandler {
                     imageView.setImage(image);
                     fixStair.setVisible(false);
                     signal = 1;
+                    door.setVisible(true);
+                    infoBox.appendText("you have fixed the stairs\n");
                 }
                 else 
-                    infoBox.appendText("you dont have the item\n");
+                    if (inventory.itemExists("Hammer"))
+                        infoBox.appendText("you dont have the neccessary material\n");
+                    else if (inventory.itemExists("Planks"))
+                        infoBox.appendText("you dont have the neccessary tool\n");
+                    else
+                        infoBox.appendText("you have neither item to help you.\n");
             });
 
             try{
@@ -171,8 +197,8 @@ public class ActionHandler {
             System.out.println("FILE NOT FOUND at WALL");
             }
 
-            vbox.getChildren().addAll(back, door, fixStair);
-            pane1.getChildren().addAll(imageView, vbox);
+            // vbox.getChildren().addAll(back, door, fixStair);
+            pane1.getChildren().addAll(imageView, back, door, fixStair);
             AnchorPane.setLeftAnchor(pane1, 0.0);  
             AnchorPane.setRightAnchor(pane1, 270.0);
             root.getChildren().add(pane1);

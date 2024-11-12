@@ -31,7 +31,7 @@ public class MainMenu extends Application{
         // Gets Image.
         try {
             FileInputStream input = new FileInputStream(
-                "resources/MenuRoom.jpeg"
+                "resources/Main.Menu2.jpeg"
             );
             image = new Image(input);
         } catch (Exception e) {}

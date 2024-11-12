@@ -1,9 +1,9 @@
 import javafx.application.Platform;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea; 
 import javafx.scene.control.Label; 
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -18,7 +18,7 @@ import javafx.scene.text.Font;
 // import java.util.Timer;
 // import java.util.TimerTask;
 
-import javafx.scene.image.ImageView;
+// import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 
 
@@ -176,13 +176,13 @@ public class Level {
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;");
 
-        GridPane gridPane = room.getCurrent().getItemProvider().getGridPane();
-        gridPane.setVisible(room.getCurrent().getItemProvider().hasItems());
+        Group group = room.getCurrent().getItemProvider().getGroup();
+        group.setVisible(room.getCurrent().getItemProvider().hasItems());
 
 
 
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, gridPane);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, group);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);

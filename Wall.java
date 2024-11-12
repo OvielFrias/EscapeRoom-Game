@@ -17,6 +17,7 @@ public class Wall {
     private boolean hasDoor;
     private Button doorButton;
     private ItemProvider itemProvider;
+    private String wallName;
 
     public Wall()
     {
@@ -82,6 +83,8 @@ public class Wall {
         itemProvider = new ItemProvider();
         itemProvider.addButtonSet(name);
 
+        this.wallName = name;
+
     }
 
     // gets key
@@ -146,6 +149,11 @@ public class Wall {
     public Wall getPrev() 
     {
         return this.prev;
+    }
+
+    public String getName()
+    {
+        return this.wallName;
     }
 
 

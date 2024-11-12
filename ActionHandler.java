@@ -80,7 +80,7 @@ public class ActionHandler {
         return _ -> {
             room.moveRight();
             try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
+                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGroup());
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -94,7 +94,7 @@ public class ActionHandler {
         return _ -> {
             room.moveLeft();
             try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGridPane());
+                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGroup());
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);
@@ -148,7 +148,7 @@ public class ActionHandler {
                     infoBox.appendText("you have the item\n");
                     inventory.removeItem("Hammer", 1);
                     inventory.removeItem("Planks", 2);
-                    Image image = new Image("resources/Rooms/1/test.jpg");
+                    Image image = new Image("resources/Rooms/1/fixedStairs.jpg");
                     imageView.setImage(image);
                     fixStair.setVisible(false);
                     signal = 1;
@@ -159,11 +159,11 @@ public class ActionHandler {
 
             try{
                 if (signal == 0) {
-                    FileInputStream imageInputStream = new FileInputStream("resources/Rooms/1/wallS.jpg");
+                    FileInputStream imageInputStream = new FileInputStream("resources/Rooms/1/brokenStairs.jpg");
                     Image image = new Image(imageInputStream);
                     imageView.setImage(image);
                 }else {
-                    Image image = new Image("resources/Rooms/1/test.jpg");
+                    Image image = new Image("resources/Rooms/1/fixedStairs.jpg");
                     imageView.setImage(image);
                     fixStair.setVisible(false);
                 }

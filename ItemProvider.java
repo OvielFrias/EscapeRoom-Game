@@ -44,6 +44,10 @@ public class ItemProvider {
             case "wall4":
                 exists = false;
                 break;
+            case "wallS":
+                exists = false;
+                
+                break;
             default:
                 break;
         }

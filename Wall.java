@@ -3,10 +3,7 @@ import java.io.FileNotFoundException;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
-import javafx.scene.layout.GridPane;
 // import javafx.scene.Node;
-
-
 
 public class Wall {
     private String imagePath;
@@ -20,18 +17,12 @@ public class Wall {
     private boolean hasDoor;
     private Button doorButton;
     private ItemProvider itemProvider;
-    private GridPane gridPane;
- 
 
     public Wall()
     {
         this.imagePath = "Placeholder";
-       // this.wallName = "";
         this.height = 480;
         this.width = 720;
-
-
-
     } // end constructor
 
     public ImageView createImageView() throws FileNotFoundException
@@ -89,7 +80,7 @@ public class Wall {
         this.doorButton.setVisible(hasDoor);  
 
         itemProvider = new ItemProvider();
-        this.gridPane = itemProvider.addButtonSet(name);
+        itemProvider.addButtonSet(name);
 
     }
 

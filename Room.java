@@ -29,7 +29,7 @@ public class Room {
         keyProvider = new KeyProvider();
 
         // Initialize walls with wall1 having the key
-        this.wall1 = new Wall("wall1", true, true); 
+        this.wall1 = new Wall("wall1", true, false); 
         this.wall2 = new Wall("wall2", false, false);
         this.wall3 = new Wall("wall3", false, false);
         this.wall4 = new Wall("wall4", false, false);
@@ -60,7 +60,7 @@ public class Room {
 
         // Set up key and other interactions
         setupKeyInteraction(wall1, taskName);
-        setupDoorInteraction(wall1);
+        setupDoorInteraction(wallS);
         setupHammerInteraction(wall3);
         setupPlanksInteraction(wall2);
     }
@@ -78,12 +78,6 @@ public class Room {
     // Move to the left wall (previous)
     public void moveLeft() {
         current = current.getPrev();
-    }
-
-    public void moveSpecialWall() {
-        current.setNext(wallS);
-        current.getNext();
-
     }
 
     // Getter for the current wall's image path

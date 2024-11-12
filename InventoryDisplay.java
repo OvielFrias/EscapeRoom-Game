@@ -40,10 +40,19 @@ public class InventoryDisplay extends Inventory {
     @Override
     public boolean addItem(Item item) {
         boolean added = super.addItem(item);
-            if (added) 
-                refreshDisplay();
+        if (added) 
+            refreshDisplay();
         return added;
     }
+
+    @Override
+    public boolean removeItem(String itemName, int quantity) {
+        boolean removed = super.removeItem(itemName, quantity);
+        if (removed)
+            refreshDisplay();
+        return removed;
+    }
+
 
 
     private void refreshDisplay() {

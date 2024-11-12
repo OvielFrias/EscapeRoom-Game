@@ -3,16 +3,19 @@ import java.io.FileNotFoundException;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class ActionHandler {
+
+    private static int signal = 0;
+
     public static EventHandler<ActionEvent> hammerInteraction (Wall wall, InventoryDisplay inventory, TextArea infoBox) {
         return _ -> {
             if (wall.getItemProvider().hasItems()) {
@@ -122,17 +125,12 @@ public class ActionHandler {
     }
 
 
-    public static EventHandler<ActionEvent> stairsInteraction (Room room, AnchorPane root, Pane pane) {
+    public static EventHandler<ActionEvent> stairsInteraction (Room room, AnchorPane root, Pane pane, TextArea infoBox, String taskName, Stage stage, int level, InventoryDisplay inventory) {
         return _ -> {
             Pane pane1 = new Pane();
-            ImageView imageView = new ImageView();
-            try{
-            FileInputStream imageInputStream = new FileInputStream("resources/Rooms/1/wallS.jpg");
-            Image image = new Image(imageInputStream);
-            imageView = new ImageView(image);
-            }catch(FileNotFoundException e){
-            System.out.println("FILE NOT FOUND at WALL");
-            }
+            final ImageView imageView = new ImageView();
+
+            VBox vbox = new VBox(10);
             Button back = new Button("back");
             back.setOnAction(_ -> {
                 AnchorPane.setLeftAnchor(pane, 0.0);  
@@ -140,7 +138,41 @@ public class ActionHandler {
                 root.getChildren().remove(pane1);
                 root.getChildren().add(pane);
             });
-            pane1.getChildren().addAll(imageView, back);
+
+            Button door = new Button("door");
+            door.setOnAction(nextLevelInteraction(room, taskName, infoBox, stage, level));
+
+            Button fixStair = new Button("statis");
+            fixStair.setOnAction(_ -> {
+                if (inventory.itemExists("Hammer") && inventory.itemExists("Planks")) {
+                    infoBox.appendText("you have the item\n");
+                    inventory.removeItem("Hammer", 1);
+                    inventory.removeItem("Planks", 2);
+                    Image image = new Image("resources/Rooms/1/test.jpg");
+                    imageView.setImage(image);
+                    fixStair.setVisible(false);
+                    signal = 1;
+                }
+                else 
+                    infoBox.appendText("you dont have the item\n");
+            });
+
+            try{
+                if (signal == 0) {
+                    FileInputStream imageInputStream = new FileInputStream("resources/Rooms/1/wallS.jpg");
+                    Image image = new Image(imageInputStream);
+                    imageView.setImage(image);
+                }else {
+                    Image image = new Image("resources/Rooms/1/test.jpg");
+                    imageView.setImage(image);
+                    fixStair.setVisible(false);
+                }
+            }catch(FileNotFoundException e){
+            System.out.println("FILE NOT FOUND at WALL");
+            }
+
+            vbox.getChildren().addAll(back, door, fixStair);
+            pane1.getChildren().addAll(imageView, vbox);
             AnchorPane.setLeftAnchor(pane1, 0.0);  
             AnchorPane.setRightAnchor(pane1, 270.0);
             root.getChildren().add(pane1);

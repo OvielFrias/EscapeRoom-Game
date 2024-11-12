@@ -68,6 +68,16 @@ public class Inventory {
         }
     }
 
+
+    public boolean itemExists(String name) {
+        for (Item item : items) {
+            if (item.getName().equals(name))
+                return true;
+        }
+        return false;
+    }
+
+
     // Optional: Getter for items
     public List<Item> getItems() {
         return items;

@@ -31,7 +31,7 @@ public class MainMenu extends Application{
         // Gets Image.
         try {
             FileInputStream input = new FileInputStream(
-                "resources/MenuRoom.jpeg"
+                "resources/Main.Menu2.jpeg"
             );
             image = new Image(input);
         } catch (Exception e) {}
@@ -52,7 +52,7 @@ public class MainMenu extends Application{
         );
         // Creates buttons and effects.
         Button enter = new Button("Enter");
-        enter.setOnAction(value -> {
+        enter.setOnAction(_ -> {
             enter.setOnAction(null);
             try{
                 Level level = new Level(stage,1);
@@ -66,7 +66,7 @@ public class MainMenu extends Application{
         });
         Button test = new Button("Leaderboard");
         Button exit = new Button("Exit");
-        exit.setOnAction(value -> {
+        exit.setOnAction(_ -> {
             stage.close();
         });
 

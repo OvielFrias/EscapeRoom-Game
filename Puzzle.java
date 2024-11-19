@@ -43,7 +43,7 @@ public abstract class Puzzle {
         Label hintLabel = new Label();
         hintLabel.textProperty().bind(hintProperty); // Bind hint label to the hint property.
 
-        submitButton.setOnAction(event -> {
+        submitButton.setOnAction(_ -> {
             if (solve(inputField.getText())) {
                 hintProperty.set("Puzzle solved!");
                 inputField.setEditable(false);

@@ -1,50 +1,75 @@
+import javafx.scene.Group;
 import javafx.scene.control.Button;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+// import javafx.scene.layout.ColumnConstraints;
+// import javafx.scene.layout.Pane;
+// import javafx.scene.layout.RowConstraints;
 
 public class ItemProvider {
 
     private Button hammerButton;
     private Button planksButton;
+    private Button stairsButton;
     private Item hammer;
     private Item planks;
-    private GridPane gridPane;
     private boolean exists;
+    private Group group;
+    private Image image;
+    private ImageView imageView;
 
-    public GridPane addButtonSet(String task) {
-        gridPane = new GridPane();
-        ColumnConstraints colConstraints = new ColumnConstraints();
-        colConstraints.setPrefWidth(100);
-        gridPane.getColumnConstraints().add(colConstraints);
-
-        RowConstraints rowConstraints = new RowConstraints();
-        rowConstraints.setPrefHeight(100);
-        gridPane.getRowConstraints().add(rowConstraints);
-
+    public Group addButtonSet(String task) {
+        group = new Group();
         switch (task) {
             case "wall1":
-                exists = false;
+                exists = true;
+                stairsButton = new Button("Stairs");
+                stairsButton.setLayoutX(500);  
+                stairsButton.setLayoutY(250);  
+                stairsButton.setScaleX(5);
+                stairsButton.setScaleY(10); 
+                stairsButton.setOpacity(0);
+                group.getChildren().add(stairsButton);
                 break;
             case "wall2":   
                 exists = true;
-                planksButton = new Button("planks");
-                gridPane.add(planksButton, 10, 50);
+                planksButton = new Button();
+                image = new Image(getClass().getResourceAsStream("resources/Buttons/planks.png"));
+                imageView = new ImageView(image);
+                planksButton.setGraphic(imageView);
+                planksButton.setBackground(null);
+                planksButton.setLayoutX(375);  
+                planksButton.setLayoutY(307);  
+                planksButton.setScaleX(1.2);
+                planksButton.setScaleY(1.2); 
+                group.getChildren().add(planksButton);
                 planks = new Item("Planks", ItemType.GENERIC_ITEM, 2, "/resources/Items/lumber.png");
                 break;
             case "wall3":
                 exists = true;
                 hammerButton = new Button("hammer");
-                gridPane.add(hammerButton, 50, 50);
+                image = new Image(getClass().getResourceAsStream("resources/Buttons/hammer.png"));
+                imageView = new ImageView(image);
+                hammerButton.setGraphic(imageView);
+                hammerButton.setBackground(null);
+                hammerButton.setLayoutX(470);  
+                hammerButton.setLayoutY(172);  
+                hammerButton.setScaleX(0.49);
+                hammerButton.setScaleY(0.49);
                 hammer = new Item("Hammer", ItemType.TOOL, 1, "/resources/Items/hammer.png");
+                group.getChildren().add(hammerButton);
                 break;
             case "wall4":
                 exists = false;
                 break;
+            case "wallS":
+                exists = false;
+                
+                break;
             default:
                 break;
         }
-        return gridPane;
+        return group;
     }
 
     public Item getHammer() {
@@ -55,19 +80,23 @@ public class ItemProvider {
         return this.hammerButton;
     }
 
-    public GridPane getGridPane() {
-        return this.gridPane;
-    }
-
     public boolean hasItems(){
         return exists;
     }
 
     public Button getPlanksButton() {
-        return planksButton;
+        return this.planksButton;
     }
 
     public Item getPlanks() {
         return planks;
+    }
+
+    public Button getStairButton() {
+        return this.stairsButton;
+    }
+
+    public Group getGroup() {
+        return group;
     }
 }

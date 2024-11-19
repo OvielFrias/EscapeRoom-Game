@@ -1,4 +1,5 @@
 import javafx.application.Platform;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea; 
 import javafx.scene.control.Label; 
@@ -8,16 +9,16 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
+// import java.io.FileReader;
 
 import javafx.beans.binding.Bindings;
-import javafx.concurrent.Task;
+// import javafx.concurrent.Task;
 import javafx.scene.text.Font;
 
-import java.util.Timer;
-import java.util.TimerTask;
+// import java.util.Timer;
+// import java.util.TimerTask;
 
-import javafx.scene.image.ImageView;
+// import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 
 
@@ -27,7 +28,7 @@ public class Level {
     private final AnchorPane root;  
     private final TextArea infoBox;  
     private Room room; 
-    private InventoryDisplay inventoryDisplay;
+    private InventoryDisplay inventory;
 
     public Level(Stage stage, int level) throws FileNotFoundException {
         //getStylesheets().add(getClass().getResource("resources/CSS/level.css").toExternalForm());
@@ -51,14 +52,21 @@ public class Level {
 
 
         // Create the InventoryDisplay
-        Inventory inventory = new Inventory(10, infoBox);
-        inventoryDisplay = new InventoryDisplay(inventory);
-        AnchorPane.setRightAnchor(inventoryDisplay.getInventoryBox(), 50.0);
-        AnchorPane.setTopAnchor(inventoryDisplay.getInventoryBox(), 20.0); 
-        root.getChildren().add(inventoryDisplay.getInventoryBox());
+        inventory = new InventoryDisplay(10, infoBox);
+        AnchorPane.setRightAnchor(inventory.getInventoryBox(), 50.0);
+        AnchorPane.setTopAnchor(inventory.getInventoryBox(), 20.0); 
+        root.getChildren().add(inventory.getInventoryBox());
+
+
+        // // Create the InventoryDisplay
+        // Inventory inventory = new Inventory(10, infoBox);
+        // inventoryDisplay = new InventoryDisplay(inventory);
+        // AnchorPane.setRightAnchor(inventoryDisplay.getInventoryBox(), 50.0);
+        // AnchorPane.setTopAnchor(inventoryDisplay.getInventoryBox(), 20.0); 
+        // root.getChildren().add(inventoryDisplay.getInventoryBox());
 
         // Initialize the Room instance
-        room = new Room(level, "Task" + level, infoBox, inventory, inventoryDisplay);
+        room = new Room(level, taskName, infoBox, inventory);
 
         // Set up the clock
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
@@ -78,6 +86,7 @@ public class Level {
         remainingTimeLabel.setFont(new Font("Arial",24));
         TimeCounter remainingTimeTask = new TimeCounter(false,100);
         remainingTimeTask.setupTickTock();
+        remainingTimeTask.muteClock();
         remainingTimeLabel.textProperty().bind(Bindings.convert(remainingTimeTask.messageProperty()));
         remainingTimeLabel.setPrefWidth(800);
         remainingTimeLabel.setPrefHeight(100);
@@ -146,9 +155,7 @@ public class Level {
             case 1:
                 nextLevelButton.setVisible(false);
                 doorButton.setVisible(room.getCurrent().hasDoor());  
-                doorButton.setOnAction(value -> {
-                    nextLevelButton.fire();
-                });
+                doorButton.setOnAction(_ -> { nextLevelButton.fire(); });
                 break;
             case 2:
                 break;
@@ -169,62 +176,35 @@ public class Level {
         keyButton.setVisible(room.getCurrent().hasKey());  
         keyButton.setStyle("-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;");
 
+        Group group = room.getCurrent().getItemProvider().getGroup();
+        group.setVisible(room.getCurrent().getItemProvider().hasItems());
+
+
+
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
+        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, group);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
 
-        // Button actions
-        moveRightButton.setOnAction(value -> {
-            room.moveRight();
-            try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
-                AnchorPane.setLeftAnchor(pane1, 0.0);
-                AnchorPane.setRightAnchor(pane1, 270.0);  
-                root.getChildren().add(pane1);
-            } catch (FileNotFoundException e) {
-                infoBox.appendText("File not found.\n");  
-            }
-        });
 
-        moveLeftButton.setOnAction(value -> {
-            room.moveLeft();
-            try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel);
-                AnchorPane.setLeftAnchor(pane2, 0.0);
-                AnchorPane.setRightAnchor(pane2, 270.0);  
-                root.getChildren().add(pane2);
-            } catch (FileNotFoundException e) {
-                infoBox.appendText("File not found.\n");  
-            }
-        });
+        moveRightButton.setOnAction(ActionHandler.moveRightInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
 
-        quitButton.setOnAction(value -> {
+        moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
+
+        Button stairs = room.getCurrent().getItemProvider().getStairButton();
+        stairs.setOnAction(ActionHandler.stairsInteraction(room, root, pane, infoBox, taskName, stage, level, inventory));
+
+        quitButton.setOnAction(_ -> {
             infoBox.appendText("Game quit.\n");  
             Platform.exit();  
         });
 
         // Check if the player has the correct key and set up moving to next level
-        nextLevelButton.setOnAction(value -> {
-            String requiredKey = room.getKeyProvider().getKey(taskName) + " Key";
-            boolean hasKey = room.getInventory().getItems().stream()
-                    .anyMatch(item -> item.getName().equals(requiredKey));
-        
-            if (hasKey) {
-                infoBox.appendText("Correct key: " + requiredKey + "\n"); 
-                try {
-                    Level nextLevel = new Level(stage, level + 1);
-                    stage.getScene().setRoot(nextLevel.getLevel());
-                } catch (FileNotFoundException e) {
-                    infoBox.appendText("FILE NOT FOUND at Level.java nextLevelButton\n");
-                }
-            } else {
-                infoBox.appendText("You need a " + requiredKey + " key to proceed.\n");
-            }
-        });
+        nextLevelButton.setOnAction(ActionHandler.nextLevelInteraction(room, taskName, infoBox, stage, level));
 
-        winButton.setOnAction(value -> {
+
+        winButton.setOnAction(_ -> {
             winButton.setVisible(false);
             quitButton.setVisible(true);
             nextLevelButton.setVisible(true);

@@ -3,6 +3,7 @@
     <!-- Clean Target -->
     <target name="clean">
         <delete dir="bin" />
+        <delete file="EscapeRoomJFX.jar" />
     </target>
 
     <!-- Initialize Directory Structure -->
@@ -27,8 +28,19 @@
         </javac>
     </target>
 
+    <!-- Create JAR Target -->
+    <target name="jar" depends="compile">
+        <mkdir dir="build" />
+        <jar destfile="EscapeRoomJFX.jar" basedir="bin">
+            <manifest>
+                <attribute name="Main-Class" value="EscapeRoomJFX" />
+                <attribute name="Class-Path" value="javafx-sdk-21.0.4/lib/*" />
+            </manifest>
+        </jar>
+    </target>
+
     <!-- Run Target -->
-    <target name="run" depends="compile">
+    <target name="run" depends="jar">
         <java fork="true" classname="EscapeRoomJFX" classpath="bin">
             <jvmarg value="--module-path"/>
             <jvmarg value="javafx-sdk-21.0.4/lib"/>

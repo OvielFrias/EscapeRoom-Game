@@ -149,21 +149,21 @@ public class Level {
         winButton.setVisible(true);
 
         // Get the current room content
-        Button doorButton = room.getCurrent().getDoorButton();
-        doorButton.setVisible(false);
-        switch (level) {
-            case 1:
-                nextLevelButton.setVisible(false);
-                doorButton.setVisible(room.getCurrent().hasDoor());  
-                doorButton.setOnAction(_ -> { nextLevelButton.fire(); });
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
-                break;
-        }
+        // Button doorButton = room.getCurrent().getDoorButton();
+        // doorButton.setVisible(false);
+        // switch (level) {
+        //     case 1:
+        //         nextLevelButton.setVisible(false);
+        //         doorButton.setVisible(room.getCurrent().hasDoor());  
+        //         doorButton.setOnAction(_ -> { nextLevelButton.fire(); });
+        //         break;
+        //     case 2:
+        //         break;
+        //     case 3:
+        //         break;
+        //     default:
+        //         break;
+        // }
 
         // Key Button positioning and styling
         ImageView imageView = room.getCurrent().createImageView(); 
@@ -182,7 +182,7 @@ public class Level {
 
 
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, doorButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, group);
+        Pane pane = new Pane(imageView, keyButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, group);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);

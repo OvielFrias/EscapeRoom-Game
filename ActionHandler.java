@@ -76,11 +76,11 @@ public class ActionHandler {
     }
 
 
-    public static EventHandler<ActionEvent> moveRightInteraction (Room room, AnchorPane root, TextArea infoBox, Button moveRightButton, Button moveLeftButton, Button quitButton, Button nextLevelButton, Label clockLabel, Label remainingTimeLabel) {
+    public static EventHandler<ActionEvent> moveRightInteraction (Room room, AnchorPane root, TextArea infoBox, Button moveRightButton, Button moveLeftButton, Button quitButton, Button nextLevelButton, Label clockLabel) {
         return _ -> {
             room.moveRight();
             try {
-                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGroup());
+                Pane pane1 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, room.getCurrent().getItemProvider().getGroup());
                 AnchorPane.setLeftAnchor(pane1, 0.0);
                 AnchorPane.setRightAnchor(pane1, 270.0);  
                 root.getChildren().add(pane1);
@@ -90,11 +90,11 @@ public class ActionHandler {
         };
     }
 
-    public static EventHandler<ActionEvent> moveLeftInteraction (Room room, AnchorPane root, TextArea infoBox, Button moveRightButton, Button moveLeftButton, Button quitButton, Button nextLevelButton, Label clockLabel, Label remainingTimeLabel) {
+    public static EventHandler<ActionEvent> moveLeftInteraction (Room room, AnchorPane root, TextArea infoBox, Button moveRightButton, Button moveLeftButton, Button quitButton, Button nextLevelButton, Label clockLabel) {
         return _ -> {
             room.moveLeft();
             try {
-                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, room.getCurrent().getItemProvider().getGroup());
+                Pane pane2 = new Pane(room.getCurrent().createImageView(), room.getCurrent().getKeyButton(), room.getCurrent().getDoorButton(), moveLeftButton, moveRightButton, quitButton, nextLevelButton, clockLabel, room.getCurrent().getItemProvider().getGroup());
                 AnchorPane.setLeftAnchor(pane2, 0.0);
                 AnchorPane.setRightAnchor(pane2, 270.0);  
                 root.getChildren().add(pane2);

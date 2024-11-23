@@ -3,7 +3,14 @@ import javafx.concurrent.Task;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
+
+//import javax.script.Bindings;
+
 // import java.io.FileNotFoundException;
+//import java.lang.classfile.Label;
+import javafx.scene.control.Label; 
+import javafx.scene.text.Font;
+import javafx.beans.binding.Bindings;
 
 
 public class TimeCounter extends Task<Integer>
@@ -23,22 +30,36 @@ public class TimeCounter extends Task<Integer>
     private boolean countdown;
     private MediaPlayer TickMp, TockMp;
     private int tickTockCount;
+    private Label lbl;
+    private boolean isItMuted;
 
     // Constructor
-    public TimeCounter(boolean countdown,int timeLimit)
+    public TimeCounter(boolean countdown,int timeLimit,Label clockLabel,int prefWidth,int prefHeight,boolean isMuted)
     {
         this.timeLimit = timeLimit;
         this.remainingTime = timeLimit;
         this.countdown = countdown;
+        this.isItMuted = isMuted;
         this.tickTockCount = 0;
+
+        lbl = clockLabel;
+        lbl.setFont(new Font("Arial",24));
+        lbl.setPrefWidth(prefWidth);
+        lbl.setPrefHeight(prefHeight);
+        
+
+
+        this.setupTickTock();
+        clockLabel.textProperty().bind( Bindings.convert(this.messageProperty()));
     }
 
     public void setupTickTock(){
 
+        // setup File objects
         File tickFile = new File("resources/Sounds/tick.mp3");
-
         File tockFile = new File("resources/Sounds/tock.mp3");
 
+        // check that file objects exist
         if (!tickFile.exists()) {
             System.out.println("Music file not found: " + tickFile);
             return;
@@ -49,8 +70,8 @@ public class TimeCounter extends Task<Integer>
             return;
         }
 
+        // Load music files 
         try {
-            // Load and play the music file
             Media tickSound = new Media(tickFile.toURI().toString());
             this.TickMp = new MediaPlayer(tickSound);
 
@@ -62,12 +83,6 @@ public class TimeCounter extends Task<Integer>
         }
     }
     
-
-    public void muteClock() {
-        this.TickMp.setMute(true);
-        this.TockMp.setMute(true);
-    }
-
 
     @Override 
     protected Integer call()
@@ -145,29 +160,32 @@ public class TimeCounter extends Task<Integer>
                 taskMessage = "COUNTDOWN: "+hoursMessage+minutesMessage+secondsMessage;
             }
             
-            updateMessage(taskMessage);
-            updateProgress(num,timeLimit);
-            updateValue(remainingTime);
+
 
             // play either tick or tock
-            if(tickTockCount % 2 == 0){
-                this.TickMp.play();
-                this.TockMp.stop();
-                
-            }else{
-                this.TockMp.play();
-                this.TickMp.stop();
-                
+            if(!isItMuted){
+                if(tickTockCount % 2 == 0){
+                    this.TickMp.play();
+                    this.TockMp.stop();
+                    
+                }else{
+                    this.TockMp.play();
+                    this.TickMp.stop();
+                    
+                }
             }
-            
+
             try {
-                Thread.sleep(1000l);
+                Thread.sleep(1010l);
             } catch (Exception e) {
                 System.out.println(e);
                 
             }
 
             tickTockCount++;
+            updateMessage(taskMessage);
+            updateProgress(num,timeLimit);
+            updateValue(tickTockCount);
         }
     
         return num;

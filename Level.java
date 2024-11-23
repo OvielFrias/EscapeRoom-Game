@@ -11,7 +11,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 // import java.io.FileReader;
 
-import javafx.beans.binding.Bindings;
+ import javafx.beans.binding.Bindings;
 // import javafx.concurrent.Task;
 import javafx.scene.text.Font;
 
@@ -70,34 +70,10 @@ public class Level {
 
         // Set up the clock
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
-        clockLabel.setFont(new Font("Arial",24));
-        TimeCounter timerTask = new TimeCounter(true,100);
-        timerTask.setupTickTock();
-        clockLabel.textProperty().bind( Bindings.convert(timerTask.messageProperty()));
-        clockLabel.setPrefWidth(800);
-        clockLabel.setPrefHeight(40);
-
+        TimeCounter timerTask = new TimeCounter(true,100,clockLabel,800,40,false);
         Thread thread = new Thread(timerTask);
         thread.setDaemon(true);
         thread.start();
-
-        // Make countdown clock
-        Label remainingTimeLabel = new Label("REMAINING TIME");
-        remainingTimeLabel.setFont(new Font("Arial",24));
-        TimeCounter remainingTimeTask = new TimeCounter(false,100);
-        remainingTimeTask.setupTickTock();
-        remainingTimeTask.muteClock();
-        remainingTimeLabel.textProperty().bind(Bindings.convert(remainingTimeTask.messageProperty()));
-        remainingTimeLabel.setPrefWidth(800);
-        remainingTimeLabel.setPrefHeight(100);
-
-        Thread trd = new Thread(remainingTimeTask);
-        trd.setDaemon(true);
-        trd.start();
-
-        AnchorPane.setLeftAnchor(remainingTimeLabel, 100.0);
-        AnchorPane.setBottomAnchor(remainingTimeLabel, 50.0);
-        root.getChildren().add(remainingTimeLabel);
 
         AnchorPane.setRightAnchor(clockLabel, 100.0);
         AnchorPane.setTopAnchor(clockLabel, 10.0);
@@ -182,15 +158,15 @@ public class Level {
 
 
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel, group);
+        Pane pane = new Pane(imageView, keyButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, group);
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);
 
 
-        moveRightButton.setOnAction(ActionHandler.moveRightInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
+        moveRightButton.setOnAction(ActionHandler.moveRightInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel));
 
-        moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, remainingTimeLabel));
+        moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel));
 
         Button stairs = room.getCurrent().getItemProvider().getStairButton();
         stairs.setOnAction(ActionHandler.stairsInteraction(room, root, pane, infoBox, taskName, stage, level, inventory));

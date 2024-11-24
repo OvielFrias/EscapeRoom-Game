@@ -54,11 +54,12 @@ public class Level {
         }
         // set json properties into correspoinding level properties
         this.timeLimitInSeconds = propertiesNode.get("timeLimit").asInt();
-        System.out.println("&&&&&&&&&&&&"+propertiesNode.get("items"));
+
         //JsonNode itemsNode = mapper.valueToTree(propertiesNode.get("items"));
 
-        items = propertiesNode.path("items");//.path("key1").path("setLayoutX").asText();
+        items = propertiesNode.path("items");
         for(JsonNode item: items){
+        
             System.out.println("X:"+item.get("setLayoutX"));
           //  Image itemImage = new Image(getClass().getResourceAsStream("resources/Items/"+item.get("path")));
         }

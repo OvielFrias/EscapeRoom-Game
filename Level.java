@@ -9,9 +9,16 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import java.io.File;
 import java.io.FileNotFoundException;
-// import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Iterator;
 
- import javafx.beans.binding.Bindings;
+import com.fasterxml.jackson.databind.JsonNode;
+// import java.io.FileReader;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import javafx.beans.binding.Bindings;
 // import javafx.concurrent.Task;
 import javafx.scene.text.Font;
 
@@ -29,8 +36,35 @@ public class Level {
     private final TextArea infoBox;  
     private Room room; 
     private InventoryDisplay inventory;
+    private int timeLimitInSeconds;
+    private JsonNode propertiesNode;
+    private JsonNode items;
+    private int setLayoutX;
+    private int setLayoutY;
+
+   
 
     public Level(Stage stage, int level) throws FileNotFoundException {
+        ObjectMapper mapper = new ObjectMapper();
+        // open JSON file for level properties
+        try{
+            propertiesNode = mapper.readTree(new File("resources/Rooms/"+level+"/properties.json"));
+        }catch(IOException ioExc){
+            System.out.println("IOException caught: "+ioExc);
+        }
+        // set json properties into correspoinding level properties
+        this.timeLimitInSeconds = propertiesNode.get("timeLimit").asInt();
+        System.out.println("&&&&&&&&&&&&"+propertiesNode.get("items"));
+        //JsonNode itemsNode = mapper.valueToTree(propertiesNode.get("items"));
+
+        items = propertiesNode.path("items");//.path("key1").path("setLayoutX").asText();
+        for(JsonNode item: items){
+            System.out.println("X:"+item.get("setLayoutX"));
+          //  Image itemImage = new Image(getClass().getResourceAsStream("resources/Items/"+item.get("path")));
+        }
+
+
+
         //getStylesheets().add(getClass().getResource("resources/CSS/level.css").toExternalForm());
         root = new AnchorPane();
 
@@ -70,7 +104,7 @@ public class Level {
 
         // Set up the clock
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
-        TimeCounter timerTask = new TimeCounter(true,100,clockLabel,800,40,false);
+        TimeCounter timerTask = new TimeCounter(true,this.timeLimitInSeconds,clockLabel,800,40,false);
         Thread thread = new Thread(timerTask);
         thread.setDaemon(true);
         thread.start();
@@ -142,7 +176,7 @@ public class Level {
         // }
 
         // Key Button positioning and styling
-        ImageView imageView = room.getCurrent().createImageView(); 
+         ImageView imageView = room.getCurrent().createImageView(); 
         Button keyButton = room.getCurrent().getKeyButton(); 
         Image key1Image = new Image(getClass().getResourceAsStream("resources/Items/key1.png"));
         ImageView key1ImageView = new ImageView(key1Image);
@@ -158,7 +192,9 @@ public class Level {
 
 
         // Add content to a pane and attach it to the root
-        Pane pane = new Pane(imageView, keyButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, group);
+        //Pane pane = new Pane(imageView, keyButton, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, group);
+        Pane pane = new Pane( imageView,moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel, group);
+
         AnchorPane.setLeftAnchor(pane, 0.0);  
         AnchorPane.setRightAnchor(pane, 270.0);  
         root.getChildren().add(pane);

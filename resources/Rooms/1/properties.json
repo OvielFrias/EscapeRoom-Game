@@ -1,7 +1,25 @@
 {
-    "timeLimit": 234
+    "timeLimit": 234,
+    "items":{
+        "key1":{
+            "path:":"key1.png",
+            "setLayoutX":"350",
+            "setLayoutY":"430",
+            "setStyle":"-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;",
+            "setVisible":"true"
+        }
+    }
 
 
 
 
 }
+
+        // Button keyButton = room.getCurrent().getKeyButton(); 
+        // Image key1Image = new Image(getClass().getResourceAsStream("resources/Items/key1.png"));
+        // ImageView key1ImageView = new ImageView(key1Image);
+        // keyButton.setGraphic(key1ImageView);
+        // keyButton.setLayoutX(350);  
+        // keyButton.setLayoutY(430);  
+        // keyButton.setVisible(room.getCurrent().hasKey());  
+        // keyButton.setStyle("-fx-background-color: null; -fx-font-size: 16px; -fx-text-fill: black;");

@@ -1,4 +1,7 @@
 import javafx.scene.control.TextArea;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class Room {
     // A room has 4 walls
@@ -17,8 +20,8 @@ public class Room {
     // TextArea to display information
     private TextArea infoBox;
 
-    // Constructor (roomNumber, taskName, infoBox, and inventoryDisplay are now passed)
-    public Room(int roomNumber, String taskName, TextArea infoBox, InventoryDisplay inventory) {
+    // Constructor 
+    public Room(int level, String taskName, TextArea infoBox, InventoryDisplay inventory) {
         this.infoBox = infoBox;
         this.inventory = inventory; 
         // this.inventoryDisplay = inventoryDisplay;
@@ -29,11 +32,11 @@ public class Room {
         keyProvider = new KeyProvider();
 
         // Initialize walls with wall1 having the key
-        this.wall1 = new Wall("wall1", true, false); 
-        this.wall2 = new Wall("wall2", false, false);
-        this.wall3 = new Wall("wall3", false, false);
-        this.wall4 = new Wall("wall4", false, false);
-        this.wallS = new Wall("wallS", false, true);
+        this.wall1 = new Wall("wall1", true, false, level); 
+        this.wall2 = new Wall("wall2", false, false, level);
+        this.wall3 = new Wall("wall3", false, false, level);
+        this.wall4 = new Wall("wall4", false, false, level);
+        this.wallS = new Wall("wallS", false, true, level);
 
         // Set the current starting wall to wall1
         this.current = this.wall1;
@@ -50,19 +53,18 @@ public class Room {
 
         // Set room wall images based on the room number
         this.setRoomWallImages(
-            "resources/Rooms/" + roomNumber + "/wall1.jpg", 
-            "resources/Rooms/" + roomNumber + "/wall2.jpg",
-            "resources/Rooms/" + roomNumber + "/wall3.jpg",
-            "resources/Rooms/" + roomNumber + "/wall4.jpg"
+            "resources/Rooms/" + level + "/wall1.jpg", 
+            "resources/Rooms/" + level + "/wall2.jpg",
+            "resources/Rooms/" + level + "/wall3.jpg",
+            "resources/Rooms/" + level + "/wall4.jpg"
         );
 
-        wallS.setImagePath("resources/Rooms/" + roomNumber + "/wallS.jpg");
+        wallS.setImagePath("resources/Rooms/" + level + "/wallS.jpg");
 
         // Set up key and other interactions
         setupKeyInteraction(wall1, taskName);
         setupDoorInteraction(wallS);
-        setupHammerInteraction(wall3);
-        setupPlanksInteraction(wall2);
+        setupRoomSpecificInteractions(level);
     }
 
     // Getter for the current wall
@@ -120,15 +122,56 @@ public class Room {
     private void setupDoorInteraction(Wall wall) {
         wall.getDoorButton().setOnAction(ActionHandler.doorInteraction(wall, infoBox));
     }
-    
+
+    // Dynamically set up room-specific items and interactions
+    private void setupRoomSpecificInteractions(int level) {
+        switch (level) {
+            case 1:
+                setupHammerInteraction(wall3, level);
+                setupPlanksInteraction(wall2, level);
+                setupStairsInteraction(wall1, level);
+                break;
+
+            case 2:
+            case 3:
+                System.out.println("Room " + level + " loaded without specific interactions.");
+                break;
+
+            default:
+                System.out.println("No interactions defined for Room " + level);
+                break;
+        }
+    }
+
     // Set up the Hammer interaction for a specific wall
-    private void setupHammerInteraction(Wall wall) {
-        wall.getItemProvider().getHammerButton().setOnAction(ActionHandler.hammerInteraction(wall, inventory, infoBox));
+    private void setupHammerInteraction(Wall wall, int level) {
+        wall.getItemProvider().addButtonSet(wall.getName(), level);
+        Button hammerButton = wall.getItemProvider().getHammerButton();
+        if (hammerButton != null) {
+            hammerButton.setOnAction(ActionHandler.hammerInteraction(wall, inventory, infoBox));
+        }
     }
 
     // Set up the Planks interaction for a specific wall
-    private void setupPlanksInteraction(Wall wall) {
-        wall.getItemProvider().getPlanksButton().setOnAction(ActionHandler.planksInteraction(wall, inventory, infoBox));
+    private void setupPlanksInteraction(Wall wall, int level) {
+        wall.getItemProvider().addButtonSet(wall.getName(), level);
+        Button planksButton = wall.getItemProvider().getPlanksButton();
+        if (planksButton != null) {
+            planksButton.setOnAction(ActionHandler.planksInteraction(wall, inventory, infoBox));
+        }
     }
 
+    private void setupStairsInteraction(Wall wall, int level) {
+        wall.getItemProvider().addButtonSet(wall.getName(), level);
+        Button stairsButton = wall.getItemProvider().getStairButton();
+        if (stairsButton != null) {
+            stairsButton.setOnAction(e -> infoBox.appendText("You interacted with the stairs.\n"));
+        }
+    }
+
+
+
+    
+    
+    
 } // end of class

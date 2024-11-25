@@ -68,6 +68,8 @@ public class Level {
 
         //getStylesheets().add(getClass().getResource("resources/CSS/level.css").toExternalForm());
         root = new AnchorPane();
+        root.setPrefWidth(1000);
+        root.setPrefHeight(530);
 
         // Initialize the TextArea for displaying messages
         infoBox = new TextArea();
@@ -88,8 +90,10 @@ public class Level {
 
         // Create the InventoryDisplay
         inventory = new InventoryDisplay(10, infoBox);
-        AnchorPane.setRightAnchor(inventory.getInventoryBox(), 50.0);
-        AnchorPane.setTopAnchor(inventory.getInventoryBox(), 20.0); 
+        inventory.getInventoryBox().setPrefWidth(250); 
+        inventory.getInventoryBox().setPrefHeight(200); 
+        AnchorPane.setRightAnchor(inventory.getInventoryBox(), 10.0); 
+        AnchorPane.setTopAnchor(inventory.getInventoryBox(), 10.0); 
         root.getChildren().add(inventory.getInventoryBox());
 
 
@@ -205,8 +209,15 @@ public class Level {
 
         moveLeftButton.setOnAction(ActionHandler.moveLeftInteraction(room, root, infoBox, moveRightButton, moveLeftButton, quitButton, nextLevelButton, clockLabel));
 
-        Button stairs = room.getCurrent().getItemProvider().getStairButton();
-        stairs.setOnAction(ActionHandler.stairsInteraction(room, root, pane, infoBox, taskName, stage, level, inventory));
+        if (level == 1) {
+            Button stairs = room.getCurrent().getItemProvider().getStairButton();
+            if (stairs != null) { 
+                stairs.setOnAction(ActionHandler.stairsInteraction(room, root, pane, infoBox, taskName, stage, level, inventory));
+            } else {
+                System.out.println("Stairs button is null for Level " + level);
+            }
+        }
+        
 
         quitButton.setOnAction(_ -> {
             infoBox.appendText("Game quit.\n");  

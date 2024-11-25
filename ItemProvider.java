@@ -18,53 +18,63 @@ public class ItemProvider {
     private Image image;
     private ImageView imageView;
 
-    public Group addButtonSet(String task) {
+    public Group addButtonSet(String task, int level) {
         group = new Group();
+        exists = false;
         switch (task) {
             case "wall1":
-                exists = true;
-                stairsButton = new Button("Stairs");
-                stairsButton.setLayoutX(500);  
-                stairsButton.setLayoutY(250);  
-                stairsButton.setScaleX(5);
-                stairsButton.setScaleY(10); 
-                stairsButton.setOpacity(0);
-                group.getChildren().add(stairsButton);
+                if (level == 1) { 
+                    exists = true;
+                    stairsButton = new Button("Stairs");
+                    stairsButton.setLayoutX(500);  
+                    stairsButton.setLayoutY(250);  
+                    stairsButton.setScaleX(5);
+                    stairsButton.setScaleY(10); 
+                    stairsButton.setOpacity(0);
+                    group.getChildren().add(stairsButton);
+                } else {
+                    stairsButton = null;
+                }
                 break;
-            case "wall2":   
-                exists = true;
-                planksButton = new Button();
-                image = new Image(getClass().getResourceAsStream("resources/Buttons/planks.png"));
-                imageView = new ImageView(image);
-                planksButton.setGraphic(imageView);
-                planksButton.setBackground(null);
-                planksButton.setLayoutX(375);  
-                planksButton.setLayoutY(307);  
-                planksButton.setScaleX(1.2);
-                planksButton.setScaleY(1.2); 
-                group.getChildren().add(planksButton);
-                planks = new Item("Planks", ItemType.GENERIC_ITEM, 2, "/resources/Items/lumber.png");
+            case "wall2":
+                if (level == 1) { 
+                    exists = true;
+                    planksButton = new Button();
+                    image = new Image(getClass().getResourceAsStream("resources/Buttons/planks.png"));
+                    imageView = new ImageView(image);
+                    planksButton.setGraphic(imageView);
+                    planksButton.setBackground(null);
+                    planksButton.setLayoutX(375);  
+                    planksButton.setLayoutY(307);  
+                    planksButton.setScaleX(1.2);
+                    planksButton.setScaleY(1.2); 
+                    group.getChildren().add(planksButton);
+                    planks = new Item("Planks", ItemType.GENERIC_ITEM, 2, "/resources/Items/lumber.png");
+                } else {
+                    planksButton = null;
+                }
                 break;
             case "wall3":
-                exists = true;
-                hammerButton = new Button("hammer");
-                image = new Image(getClass().getResourceAsStream("resources/Buttons/hammer.png"));
-                imageView = new ImageView(image);
-                hammerButton.setGraphic(imageView);
-                hammerButton.setBackground(null);
-                hammerButton.setLayoutX(470);  
-                hammerButton.setLayoutY(172);  
-                hammerButton.setScaleX(0.49);
-                hammerButton.setScaleY(0.49);
-                hammer = new Item("Hammer", ItemType.TOOL, 1, "/resources/Items/hammer.png");
-                group.getChildren().add(hammerButton);
+                if (level == 1) { 
+                    exists = true;
+                    hammerButton = new Button("hammer");
+                    image = new Image(getClass().getResourceAsStream("resources/Buttons/hammer.png"));
+                    imageView = new ImageView(image);
+                    hammerButton.setGraphic(imageView);
+                    hammerButton.setBackground(null);
+                    hammerButton.setLayoutX(470);  
+                    hammerButton.setLayoutY(172);  
+                    hammerButton.setScaleX(0.49);
+                    hammerButton.setScaleY(0.49);
+                    hammer = new Item("Hammer", ItemType.TOOL, 1, "/resources/Items/hammer.png");
+                    group.getChildren().add(hammerButton);
+                } else {
+                    hammerButton = null;
+                }
                 break;
             case "wall4":
-                exists = false;
-                break;
             case "wallS":
                 exists = false;
-                
                 break;
             default:
                 break;

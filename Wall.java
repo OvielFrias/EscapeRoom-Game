@@ -18,6 +18,9 @@ public class Wall {
     private Button doorButton;
     private ItemProvider itemProvider;
     private String wallName;
+    private int roomNumber;
+    private String name;
+
 
     public Wall()
     {
@@ -64,8 +67,11 @@ public class Wall {
         this.doorButton.setVisible(hasDoor);  
     }
 
-    public Wall(String name, boolean hasKey, boolean hasDoor) {
+    public Wall(String name, boolean hasKey, boolean hasDoor, int roomNumber) {
+        this.name = name;
         this.hasKey = hasKey;
+        this.hasDoor = hasDoor;
+        this.roomNumber = roomNumber;
         this.keyButton = new Button("Pick up key");
         this.keyButton.setVisible(hasKey);  
 
@@ -81,7 +87,8 @@ public class Wall {
         this.doorButton.setVisible(hasDoor);  
 
         itemProvider = new ItemProvider();
-        itemProvider.addButtonSet(name);
+        itemProvider.addButtonSet(name, roomNumber);
+
 
         this.wallName = name;
 

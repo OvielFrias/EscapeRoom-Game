@@ -104,17 +104,21 @@ public class ActionHandler {
         };
     }
 
-    public static EventHandler<ActionEvent> nextLevelInteraction (Room room, String taskName, TextArea infoBox, Stage stage, int level) {
-        return _ -> {
+    public static EventHandler<ActionEvent> nextLevelInteraction(Room room, String taskName, TextArea infoBox, Stage stage, int level) {
+        return event -> {
             String requiredKey = room.getKeyProvider().getKey(taskName) + " Key";
             boolean hasKey = room.getInventory().getItems().stream()
                     .anyMatch(item -> item.getName().equals(requiredKey));
-        
+    
             if (hasKey) {
-                infoBox.appendText("Correct key: " + requiredKey + "\n"); 
+                infoBox.appendText("Correct key: " + requiredKey + "\n");
                 try {
+                    AnchorPane root = (AnchorPane) stage.getScene().getRoot();
+                    root.getChildren().clear();
+    
+                    // Initialize the next level
                     Level nextLevel = new Level(stage, level + 1);
-                    stage.getScene().setRoot(nextLevel.getLevel());
+                    root.getChildren().add(nextLevel.getLevel());
                 } catch (FileNotFoundException e) {
                     infoBox.appendText("FILE NOT FOUND at Level.java nextLevelButton\n");
                 }

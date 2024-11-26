@@ -169,7 +169,31 @@ public class Room {
         }
     }
 
+    /*// NEW: Method to assign puzzles to walls
+    public void setupPuzzle(Wall wall, Puzzle puzzle) {
+        wall.setPuzzle(puzzle);
+        Button puzzleButton = new Button("Solve Puzzle");
+        puzzleButton.setLayoutX(300);
+        puzzleButton.setLayoutY(300);
+        puzzleButton.setOnAction(_ -> {
+            if (!puzzle.isSolved()) {
+                VBox puzzleUI = puzzle.createPuzzleUI();
+                infoBox.appendText("Puzzle activated: " + puzzle.hintProperty().get() + "\n");
+                Stage puzzleStage = new Stage();
+                puzzleStage.setScene(new Scene(puzzleUI));
+                puzzleStage.show();
+            } else {
+                infoBox.appendText("This puzzle is already solved.\n");
+            }
+        });
+        wall.getItemProvider().getGroup().getChildren().add(puzzleButton);
+    }
 
+    // Example of setting up puzzles in level 1
+    public void setupLevelPuzzles() {
+        setupPuzzle(wall1, new SimplePuzzle("What is 2 + 2?", "4"));
+    }
+*/
 
     
     

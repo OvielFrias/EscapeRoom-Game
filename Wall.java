@@ -20,7 +20,7 @@ public class Wall {
     private String wallName;
     private int roomNumber;
     private String name;
-
+    private Puzzle puzzle;
 
     public Wall()
     {
@@ -28,6 +28,39 @@ public class Wall {
         this.height = 480;
         this.width = 720;
     } // end constructor
+
+    /*Constructor to initialize puzzle
+    public Wall(String name, boolean hasKey, boolean hasDoor, int roomNumber, Puzzle puzzle) {
+        this.name = name;
+        this.hasKey = hasKey;
+        this.hasDoor = hasDoor;
+        this.roomNumber = roomNumber;
+        this.keyButton = new Button("Pick up key");
+        this.keyButton.setVisible(hasKey);
+
+        this.doorButton = new Button();
+        this.doorButton.setVisible(hasDoor());
+        this.doorButton.setLayoutX(193);
+        this.doorButton.setLayoutY(210);
+        this.doorButton.setPrefWidth(65);
+        this.doorButton.setPrefHeight(230);
+        this.doorButton.setOpacity(0);
+
+        this.itemProvider = new ItemProvider();
+        this.itemProvider.addButtonSet(name, roomNumber);
+
+        this.wallName = name;
+        this.puzzle = puzzle; // Assign puzzle
+    }
+
+    // Getter and Setter for Puzzle
+    public Puzzle getPuzzle() {
+        return puzzle;
+    }
+
+    public void setPuzzle(Puzzle puzzle) {
+        this.puzzle = puzzle;
+    }*/
 
     public ImageView createImageView() throws FileNotFoundException
     {

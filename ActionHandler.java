@@ -128,6 +128,22 @@ public class ActionHandler {
         };
     }
 
+   /* // NEW: Puzzle interaction handler
+    public static EventHandler<ActionEvent> puzzleInteraction(Wall wall, TextArea infoBox) {
+        return _ -> {
+            if (wall.getPuzzle() != null && !wall.getPuzzle().isSolved()) {
+                VBox puzzleUI = wall.getPuzzle().createPuzzleUI();
+                Stage puzzleStage = new Stage();
+                puzzleStage.setScene(new Scene(puzzleUI));
+                puzzleStage.show();
+                infoBox.appendText("Puzzle activated: " + wall.getPuzzle().hintProperty().get() + "\n");
+            } else if (wall.getPuzzle() != null) {
+                infoBox.appendText("This puzzle is already solved.\n");
+            } else {
+                infoBox.appendText("No puzzle associated with this wall.\n");
+            }
+        };
+    }*/
 
     public static EventHandler<ActionEvent> stairsInteraction (Room room, AnchorPane root, Pane pane, TextArea infoBox, String taskName, Stage stage, int level, InventoryDisplay inventory) {
         return _ -> {

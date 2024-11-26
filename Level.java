@@ -107,6 +107,11 @@ public class Level {
         // Initialize the Room instance
         room = new Room(level, taskName, infoBox, inventory);
 
+       /* // Example: Add a puzzle to wall1 in level 1
+        if (level == 1) {
+            room.setupPuzzle(room.getCurrent(), new SimplePuzzle("Solve this riddle: I speak without a mouth and hear without ears. What am I?", "Echo"));
+        }*/
+
         // Set up the clock
         Label clockLabel = new Label("PLACEHOLDER CLOCK");
         TimeCounter timerTask = new TimeCounter(true,this.timeLimitInSeconds,clockLabel,800,40,false);

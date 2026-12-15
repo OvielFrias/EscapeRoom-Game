@@ -1,0 +1,75 @@
+<project name="EscapeRoomJFX" default="run" basedir=".">
+
+    <!-- Clean Target -->
+    <target name="clean">
+        <delete dir="bin" />
+        <delete file="EscapeRoomJFX.jar" />
+    </target>
+
+    <!-- Initialize Directory Structure -->
+    <target name="init">
+        <mkdir dir="bin" />
+    </target>
+
+    <!-- Copies the resources directory to bin -->
+    <target name="copy-resources" depends="init">
+        <copy todir="bin/resources">
+            <fileset dir="resources" />
+        </copy>
+    </target>
+
+    <!-- Compile Target -->
+    <target name="compile" depends="clean, init, copy-resources">
+        <javac includeantruntime="false" srcdir="." destdir="bin" debug="true">
+            <!-- Enable preview features -->
+            <compilerarg value="--enable-preview" />
+            <!-- Specify Java release version -->
+            <compilerarg value="--release" />
+            <compilerarg value="21" /> <!-- Adjust this to match your JDK version -->
+            <!-- Add JavaFX module path -->
+            <compilerarg value="--module-path" />
+            <compilerarg value="javafx-sdk-21.0.4/lib" />
+            <compilerarg value="--add-modules" />
+            <compilerarg value="javafx.controls,javafx.fxml,javafx.media" />
+            <!-- Classpath for additional libraries -->
+            <classpath>
+                <pathelement path="lib/jackson-core-2.9.9.jar" />
+                <pathelement path="lib/jackson-databind-2.9.9.jar"/>
+                <pathelement path="lib/jackson-annotations-2.9.9.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- Create JAR Target -->
+    <target name="jar" depends="compile">
+        <mkdir dir="build" />
+        <jar destfile="EscapeRoomJFX.jar" basedir="bin">
+            <manifest>
+                <attribute name="Main-Class" value="EscapeRoomJFX" />
+                <attribute name="Class-Path" value="javafx-sdk-21.0.4/lib/* lib/jackson-core-2.9.9.jar lib/jackson-annotations-2.9.9.jar lib/jackson-databind-2.9.9.jar" />
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- Run Target -->
+    <target name="run" depends="jar">
+        <java fork="true" classname="EscapeRoomJFX" classpath="bin">
+            <!-- Enable preview features -->
+            <jvmarg value="--enable-preview" />
+            <!-- Add JavaFX module path -->
+            <jvmarg value="--module-path" />
+            <jvmarg value="javafx-sdk-21.0.4/lib" />
+            <jvmarg value="--add-modules" />
+            <jvmarg value="javafx.controls,javafx.fxml,javafx.media" />
+            <!-- Classpath for additional libraries -->
+            <classpath>
+                <pathelement path="bin" />
+                <pathelement path="lib/jackson-core-2.9.9.jar" />
+                <pathelement path="lib/jackson-databind-2.9.9.jar" />
+                <pathelement path="lib/jackson-annotations-2.9.9.jar" />
+            </classpath>
+        </java>
+    </target>
+
+</project>
+

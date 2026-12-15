@@ -1,2 +1,17 @@
 .DS_Store
 *.class
+
+# build output
+bin/
+out/
+build/
+EscapeRoomJFX.jar
+
+# local scores
+leaderboard.txt
+
+# IDE files that are specific to one machine
+.idea/workspace.xml
+.idea/shelf/
+.vs/
+.project

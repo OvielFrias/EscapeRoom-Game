@@ -16,15 +16,16 @@ public class Inventory {
 
     // Method to add an item to the inventory
     public boolean addItem(Item item) {
-        if (items.size() < capacity) {
-            // Check if the item already exists, and update the quantity
-            for (Item existingItem : items) {
-                if (existingItem.getName().equals(item.getName())) {
-                    existingItem.setQuantity(existingItem.getQuantity() + item.getQuantity());
-                    infoBox.appendText(item.getName() + " quantity updated to " + existingItem.getQuantity() + ".\n");
-                    return true;  // Item already exists, updated quantity
-                }
+        // Check if the item already exists, and update the quantity
+        // (this works even when the inventory is full, since no new slot is used)
+        for (Item existingItem : items) {
+            if (existingItem.getName().equals(item.getName())) {
+                existingItem.setQuantity(existingItem.getQuantity() + item.getQuantity());
+                infoBox.appendText(item.getName() + " quantity updated to " + existingItem.getQuantity() + ".\n");
+                return true;  // Item already exists, updated quantity
             }
+        }
+        if (items.size() < capacity) {
             // If the item does not exist, add it to the inventory
             items.add(item);
             infoBox.appendText(item.getName() + " added to inventory.\n");

@@ -1,49 +1,53 @@
 public class KeyProvider {
 
-    public String getKey(String wallname) {
-        String keyColor = null;
-
-        // Determine the key color based on the task
-        switch (wallname) {
+    /** Each level's key has its own color: Task1 -> Blue, Task2 -> Red, ... */
+    public String getKey(String taskName) {
+        switch (taskName) {
             case "Task1":
-                keyColor = "Blue";
-                break;
+                return "Blue";
             case "Task2":
-                keyColor = "Red";
-                break;
+                return "Red";
             case "Task3":
-                keyColor = "Amber";
-                break;
+                return "Amber";
             case "Task4":
-                keyColor = "Violet";
-                break;
+                return "Violet";
             case "Task5":
-                keyColor = "Emerald";
-                break;
+                return "Emerald";
             default:
-                System.out.println("Task not recognized.");
-                return null; 
+                System.out.println("Task not recognized: " + taskName);
+                return null;
         }
-
-        return keyColor;
     }
 
     public String getKeyImagePath(String keyColor) {
-        // Map each color to an image path
+        if (keyColor == null) {
+            return null;
+        }
         switch (keyColor) {
             case "Blue":
-                return "/resources/Items/key.png";
             case "Red":
-                return "/resources/Items/key.png";
             case "Amber":
-                return "/resources/Items/key.png";
             case "Violet":
-                return "/resources/Items/key.png";
             case "Emerald":
-                return "/resources/Items/key.png";
+                return "Items/key.png";
             default:
-                System.out.println("Key color not recognized.");
+                System.out.println("Key color not recognized: " + keyColor);
                 return null;
         }
+    }
+
+    /** Builds the key item for a level, e.g. "Blue Key" for level 1. */
+    public Item createKey(int level) {
+        String color = getKey("Task" + level);
+        if (color == null) {
+            return null;
+        }
+        return new Item(color + " Key", ItemType.KEY, 1, getKeyImagePath(color))
+                .withDescription("A " + color.toLowerCase() + " key. It should open this room's door.");
+    }
+
+    public String keyName(int level) {
+        String color = getKey("Task" + level);
+        return color == null ? null : color + " Key";
     }
 }

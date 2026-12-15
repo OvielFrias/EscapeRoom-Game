@@ -1,37 +1,31 @@
+import java.io.File;
+import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.concurrent.Task;
-// import javafx.application.Platform;
+import javafx.scene.control.Label;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import java.io.File;
-
-//import javax.script.Bindings;
-
-// import java.io.FileNotFoundException;
-//import java.lang.classfile.Label;
-import javafx.scene.control.Label; 
 import javafx.scene.text.Font;
-import javafx.beans.binding.Bindings;
 
-
+/**
+ * Counts time on a background thread and shows it in a label.
+ * In countdown mode it stops at 00:00 and runs the "time up" callback.
+ */
 public class TimeCounter extends Task<Integer>
 {
+    /** Tick-tock sound plays once the countdown is this close to zero. */
+    public static final int TICK_WARNING_SECONDS = 30;
 
-
-    // private long startTime;
-    // private long endTime;
-    // private long currentTime;
     private final int timeLimit;
-    private int count; 
-    private int remainingTime;
-    private String taskMessage;
-    private int hours;
-    private int minutes;
-    private int seconds;
+    private volatile int count;
+    private volatile int remainingTime;
     private boolean countdown;
-    private MediaPlayer TickMp, TockMp;
+    private MediaPlayer tickMp, tockMp;
     private int tickTockCount;
     private Label lbl;
     private boolean isItMuted;
+    private Runnable onTimeUp;
+    private long tickMillis = 1000;
 
     // Constructor
     public TimeCounter(boolean countdown,int timeLimit,Label clockLabel,int prefWidth,int prefHeight,boolean isMuted)
@@ -46,149 +40,127 @@ public class TimeCounter extends Task<Integer>
         lbl.setFont(new Font("Arial",24));
         lbl.setPrefWidth(prefWidth);
         lbl.setPrefHeight(prefHeight);
-        
 
+        // show the starting time right away
+        updateMessage(format(countdown ? timeLimit : 0));
+        if (!isMuted) {
+            this.setupTickTock();
+        }
+        clockLabel.textProperty().bind(Bindings.convert(this.messageProperty()));
+    }
 
-        this.setupTickTock();
-        clockLabel.textProperty().bind( Bindings.convert(this.messageProperty()));
+    public void setOnTimeUp(Runnable onTimeUp) {
+        this.onTimeUp = onTimeUp;
+    }
+
+    /** Lets tests run the clock faster than real time. */
+    void setTickMillis(long tickMillis) {
+        this.tickMillis = tickMillis;
+    }
+
+    public int getElapsedSeconds() {
+        return count;
+    }
+
+    public int getRemainingSeconds() {
+        return Math.max(0, remainingTime);
     }
 
     public void setupTickTock(){
+        File tickFile = Assets.file("Sounds/tick.mp3");
+        File tockFile = Assets.file("Sounds/tock.mp3");
 
-        // setup File objects
-        File tickFile = new File("resources/Sounds/tick.mp3");
-        File tockFile = new File("resources/Sounds/tock.mp3");
-
-        // check that file objects exist
-        if (!tickFile.exists()) {
-            System.out.println("Music file not found: " + tickFile);
+        if (!tickFile.exists() || !tockFile.exists()) {
+            System.out.println("Tick/tock sound not found, clock will be silent.");
             return;
         }
 
-        if (!tockFile.exists()) {
-            System.out.println("Music file not found: " + tockFile);
-            return;
-        }
-
-        // Load music files 
         try {
-            Media tickSound = new Media(tickFile.toURI().toString());
-            this.TickMp = new MediaPlayer(tickSound);
-
-            Media tockSound = new Media(tockFile.toURI().toString());
-            this.TockMp = new MediaPlayer(tockSound);
-
+            tickMp = new MediaPlayer(new Media(tickFile.toURI().toString()));
+            tockMp = new MediaPlayer(new Media(tockFile.toURI().toString()));
         } catch (Exception e) {
             System.out.println("Error loading media file: " + e.getMessage());
+            tickMp = null;
+            tockMp = null;
         }
     }
-    
 
-    @Override 
+    /** Formats seconds as MM:SS (or HH:MM:SS past an hour). */
+    public String format(int num) {
+        num = Math.max(0, num);
+        int hours = num / 3600;
+        int minutes = (num % 3600) / 60;
+        int seconds = num % 60;
+        String time = hours > 0
+                ? String.format("%02d:%02d:%02d", hours, minutes, seconds)
+                : String.format("%02d:%02d", minutes, seconds);
+        return (countdown ? "COUNTDOWN: " : "TIMER: ") + time;
+    }
+
+    @Override
     protected Integer call()
-    {   
-        int num = 0;
-        while(true)
+    {
+        while (!isCancelled())
         {
-            if(isCancelled()){
-                updateMessage("Cancelled");
+            try {
+                Thread.sleep(tickMillis);
+            } catch (InterruptedException e) {
+                if (isCancelled()) {
+                    break;
+                }
+            }
+            if (isCancelled()) {
                 break;
             }
+
             count++;
             remainingTime--;
+            int num = countdown ? remainingTime : count;
+            updateMessage(format(num));
+            updateProgress(count, timeLimit);
 
-            
-            if(countdown==true){
-                num = remainingTime;
-            }else{
-                num = count;
+            // play tick or tock when time is almost up
+            if (countdown && !isItMuted && remainingTime <= TICK_WARNING_SECONDS && remainingTime > 0) {
+                playTickTock();
             }
-            
-            // calculate hours, minutes, and seconds
-            if(num >= 3600){
-                seconds = num % 60;
-                minutes = (num - seconds)/60;
-                
-                if(minutes >59){
-                    int temp = minutes;
-                    minutes = minutes %60;
-                    hours = (temp - minutes)/60;
+
+            if (countdown && remainingTime <= 0) {
+                if (onTimeUp != null) {
+                    Platform.runLater(onTimeUp);
                 }
-            }else if(num >= 60){
-                seconds = num % 60;
-                minutes = (num - seconds)/60;
-                hours = 0;
-            }else{
-                seconds = num;
-                minutes = 0;
-                hours = 0;
+                break;
             }
-
-            // blank strings to create final message
-            String hoursMessage = "";
-            String minutesMessage = "";
-            String secondsMessage = "";
-
-           // Put together each part of the message
-            if(hours >0 && hours < 10){
-                hoursMessage = "0"+hours+":";
-            }else if(hours >=10){
-                hoursMessage = Integer.toString(hours)+":";
-            }else{
-                hoursMessage = "";
-            }
-
-            if(minutes >0 && minutes < 10){
-                minutesMessage = "0"+Integer.toString(minutes)+":";
-            }else if( minutes >=10){
-                minutesMessage = Integer.toString(minutes)+":";
-            }else{
-                minutesMessage = "00:";
-            }
-
-            if(seconds >0 && seconds < 10){
-                secondsMessage = "0"+Integer.toString(seconds);
-            }else if(seconds >=10){
-                secondsMessage = Integer.toString(seconds);
-            }else{
-                secondsMessage = "00";
-            }
-            // update message
-            if(countdown==false){
-                taskMessage = "TIMER: "+hoursMessage+minutesMessage+secondsMessage;
-            }else{
-                taskMessage = "COUNTDOWN: "+hoursMessage+minutesMessage+secondsMessage;
-            }
-            
-
-
-            // play either tick or tock
-            if(!isItMuted){
-                if(tickTockCount % 2 == 0){
-                    this.TickMp.play();
-                    this.TockMp.stop();
-                    
-                }else{
-                    this.TockMp.play();
-                    this.TickMp.stop();
-                    
-                }
-            }
-
-            try {
-                Thread.sleep(1010l);
-            } catch (Exception e) {
-                System.out.println(e);
-                
-            }
-
-            tickTockCount++;
-            updateMessage(taskMessage);
-            updateProgress(num,timeLimit);
-            updateValue(tickTockCount);
         }
-    
-        return num;
+        stopSounds();
+        return count;
     }
 
+    private void playTickTock() {
+        if (tickMp == null || tockMp == null) {
+            return;
+        }
+        if (tickTockCount % 2 == 0) {
+            tockMp.stop();
+            tickMp.stop();
+            tickMp.play();
+        } else {
+            tickMp.stop();
+            tockMp.stop();
+            tockMp.play();
+        }
+        tickTockCount++;
+    }
+
+    private void stopSounds() {
+        if (tickMp != null) {
+            tickMp.stop();
+            tickMp.dispose();
+            tickMp = null;
+        }
+        if (tockMp != null) {
+            tockMp.stop();
+            tockMp.dispose();
+            tockMp = null;
+        }
+    }
 }

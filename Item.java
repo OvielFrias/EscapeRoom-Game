@@ -7,12 +7,16 @@ public class Item {
     private int quantity;
     private Image icon;
     private Image sprite;
+    private String description;
 
+    /**
+     * @param imagePath path inside the resources folder, e.g. "Items/key.png"
+     */
     public Item(String name, ItemType type, int quantity, String imagePath) {
         this.name = name;
         this.type = type;
         this.quantity = quantity;
-        this.sprite = (imagePath != null) ? new Image(getClass().getResourceAsStream(imagePath)) : null;
+        this.sprite = (imagePath != null) ? Assets.image(stripResourcesPrefix(imagePath)) : null;
     }
 
     public Item(String name, ItemType type, int quantity, Image icon) {
@@ -20,6 +24,13 @@ public class Item {
         this.type = type;
         this.quantity = quantity;
         this.icon = icon;
+        this.sprite = icon;
+    }
+
+    // Older code passed paths like "/resources/Items/key.png"
+    private static String stripResourcesPrefix(String path) {
+        String p = path.startsWith("/") ? path.substring(1) : path;
+        return p.startsWith("resources/") ? p.substring("resources/".length()) : p;
     }
 
     public String getName() {
@@ -54,8 +65,21 @@ public class Item {
         this.icon = icon;
     }
 
-    // Example of an action method for special interactions
+    public String getDescription() {
+        return description;
+    }
+
+    public Item withDescription(String description) {
+        this.description = description;
+        return this;
+    }
+
+    // Describes the item when the player clicks it in the inventory
     public void action(TextArea infoBox) {
+        if (description != null) {
+            infoBox.appendText(description + "\n");
+            return;
+        }
         switch(type) {
             case KEY:
                 infoBox.appendText("This key unlocks a door or chest.\n");

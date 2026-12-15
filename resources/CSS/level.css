@@ -1,3 +1,190 @@
-.button{
+/* Shared look for the whole game */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #3a3a3a;
+    -fx-accent: #c9a14a;
+    -fx-focus-color: #c9a14a;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- Menus ---------- */
+
+.leaderboard-root {
+    -fx-background-color: #111111;
+}
+
+.menu-panel {
+    -fx-background-color: rgba(10, 10, 10, 0.72);
+    -fx-background-radius: 10;
+    -fx-padding: 26 34 26 34;
+}
+
+.menu-title {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2e2b8;
+}
+
+.menu-subtitle {
+    -fx-text-fill: #d6d0c4;
+    -fx-text-alignment: center;
+    -fx-font-size: 13px;
+}
+
+.menu-button {
+    -fx-font-size: 15px;
+    -fx-background-color: #c9a14a;
+    -fx-text-fill: #1b1b1b;
+    -fx-background-radius: 6;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #e0b85c;
+}
+
+.leaderboard-header {
+    -fx-text-fill: #c9a14a;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.leaderboard-cell {
+    -fx-text-fill: #eeeeee;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Level ---------- */
+
+.level-root {
+    -fx-background-color: #1a1a1a;
+}
+
+.sidebar {
+    -fx-background-color: #232323;
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+}
+
+.panel-title {
+    -fx-text-fill: #f2e2b8;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.inventory-box {
+    -fx-background-color: #2d2d2d;
+    -fx-background-radius: 6;
+}
+
+.inventory-item {
+    -fx-padding: 2 4 2 4;
+    -fx-background-radius: 4;
+}
+
+.inventory-item:hover {
+    -fx-background-color: #3d3d3d;
+}
+
+.inventory-item .label {
+    -fx-text-fill: #eeeeee;
+}
+
+.inventory-empty {
+    -fx-text-fill: #888888;
+    -fx-font-style: italic;
+}
+
+.info-box, .info-box .content {
+    -fx-control-inner-background: #2d2d2d;
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e8e8e8;
+    -fx-highlight-fill: #c9a14a;
+}
+
+.clock {
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-background-radius: 18;
+    -fx-text-fill: #f2e2b8;
+    -fx-padding: 2 14 2 14;
+}
+
+.hud-button {
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-text-fill: #f2e2b8;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.hud-button:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.8);
+}
+
+.nav-button {
     -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-opacity: 0.8;
+}
+
+/* Invisible clickable areas on the walls: outline on hover */
+.hotspot {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.hotspot:hover {
+    -fx-background-color: rgba(255, 240, 200, 0.10);
+    -fx-border-color: rgba(255, 240, 200, 0.75);
+}
+
+.pickup {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.pickup:hover {
+    -fx-effect: dropshadow(gaussian, rgba(255, 230, 160, 0.95), 14, 0.5, 0, 0);
+}
+
+/* ---------- Pop-up panels (puzzles, end screens) ---------- */
+
+.modal-backdrop {
+    -fx-background-color: rgba(0, 0, 0, 0.55);
+}
+
+.puzzle-panel {
+    -fx-background-color: #262626;
+    -fx-border-color: #c9a14a;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+}
+
+.puzzle-panel .label {
+    -fx-text-fill: #eeeeee;
+}
+
+.puzzle-prompt {
+    -fx-font-size: 14px;
+}
+
+.puzzle-panel .label.puzzle-hint {
+    -fx-text-fill: #e0b85c;
+    -fx-font-style: italic;
+}
+
+.puzzle-panel .label.modal-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2e2b8;
 }

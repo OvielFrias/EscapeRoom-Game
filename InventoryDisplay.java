@@ -1,6 +1,9 @@
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
@@ -9,16 +12,20 @@ public class InventoryDisplay extends Inventory {
     private VBox inventoryBox;
     private Label title;
     private VBox itemsBox; // Separate VBox for items
+    private TextArea infoBox;
 
     public InventoryDisplay(int capacity, TextArea infoBox) {
         super(capacity, infoBox);
+        this.infoBox = infoBox;
 
         // Main container with title and items
         this.inventoryBox = new VBox(5);
         this.inventoryBox.setPadding(new Insets(10, 10, 10, 10));
+        this.inventoryBox.getStyleClass().add("inventory-box");
 
         // Title setup
         this.title = new Label("Inventory");
+        this.title.getStyleClass().add("panel-title");
         HBox titleBox = new HBox(title);
         titleBox.setPadding(new Insets(0, 0, 5, 0));
 
@@ -33,14 +40,14 @@ public class InventoryDisplay extends Inventory {
         return inventoryBox;
     }
 
-     public void updateInventory(Inventory inventory) {
-         refreshDisplay();
-     }
+    public void updateInventory(Inventory inventory) {
+        refreshDisplay();
+    }
 
     @Override
     public boolean addItem(Item item) {
         boolean added = super.addItem(item);
-        if (added) 
+        if (added)
             refreshDisplay();
         return added;
     }
@@ -53,27 +60,37 @@ public class InventoryDisplay extends Inventory {
         return removed;
     }
 
-
-
     private void refreshDisplay() {
-         // Clear existing items in itemsBox
-         this.itemsBox.getChildren().clear();
+        this.itemsBox.getChildren().clear();
 
-         // Add each item with an image and label
-         for (Item item : getItems()) {
-             HBox itemBox = new HBox(10); // Container for item image and label
+        if (getItems().isEmpty()) {
+            Label empty = new Label("(empty)");
+            empty.getStyleClass().add("inventory-empty");
+            this.itemsBox.getChildren().add(empty);
+            return;
+        }
 
-             // Create ImageView for the sprite and set size
-             ImageView itemImageView = new ImageView(item.getSprite());
-             itemImageView.setFitWidth(20); // Set sprite width
-             itemImageView.setFitHeight(20); // Set sprite height
+        // Add each item with an image and label; clicking an item describes it
+        for (Item item : getItems()) {
+            HBox itemBox = new HBox(10);
+            itemBox.setAlignment(Pos.CENTER_LEFT);
+            itemBox.getStyleClass().add("inventory-item");
+            itemBox.setCursor(Cursor.HAND);
 
-             // Create label for the item name and quantity
-             Label itemLabel = new Label(item.getName() + " - Quantity: " + item.getQuantity());
+            ImageView itemImageView = new ImageView(item.getSprite());
+            itemImageView.setFitWidth(24);
+            itemImageView.setFitHeight(24);
+            itemImageView.setPreserveRatio(true);
 
-             // Add the image and label to the itemBox
-             itemBox.getChildren().addAll(itemImageView, itemLabel);
-             this.itemsBox.getChildren().add(itemBox);
-         }
-     }
+            String label = item.getQuantity() > 1
+                    ? item.getName() + " x" + item.getQuantity()
+                    : item.getName();
+            Label itemLabel = new Label(label);
+
+            itemBox.getChildren().addAll(itemImageView, itemLabel);
+            Tooltip.install(itemBox, new Tooltip("Click to inspect"));
+            itemBox.setOnMouseClicked(e -> item.action(infoBox));
+            this.itemsBox.getChildren().add(itemBox);
+        }
+    }
 }
